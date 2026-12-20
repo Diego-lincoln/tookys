@@ -1,0 +1,15 @@
+/* TOOKYS — only the brand and introductory feed paragraph. */
+.sidebar .logo.protocol-brand{display:flex;flex-direction:column;align-items:stretch;gap:12px;margin:0 8px 21px;text-decoration:none}
+.protocol-brand-row{display:flex;align-items:center;gap:12px;min-width:0}
+.protocol-wordmark{font-size:inherit;line-height:1;font-weight:900;letter-spacing:-1.5px;white-space:nowrap}
+.protocol-brand-tags{display:grid;grid-template-columns:minmax(0,1fr);gap:5px;min-width:0}
+.sidebar .logo .protocol-tag{--tag-rgb:177,248,107;display:block;margin:0;padding:5px 8px;border:1px solid #33404d;border-radius:6px;font-size:10px;line-height:1.2;letter-spacing:.32px;font-weight:750;text-align:center;color:var(--muted,#a3abba);background:#141b26;animation:protocol-tag-glow 8s linear infinite;overflow-wrap:anywhere}
+.sidebar .logo .protocol-tag:nth-child(2){--tag-rgb:80,216,255;animation-delay:-6s}
+.sidebar .logo .protocol-tag:nth-child(3){--tag-rgb:194,140,255;animation-delay:-4s}
+.sidebar .logo .protocol-tag:nth-child(4){--tag-rgb:255,197,98;animation-delay:-2s}
+@keyframes protocol-tag-glow{
+ 0%,19%{border-color:rgba(var(--tag-rgb),.95);background:rgba(var(--tag-rgb),.13);color:rgb(var(--tag-rgb));box-shadow:0 0 10px rgba(var(--tag-rgb),.12)}
+ 23%,100%{border-color:#33404d;background:#141b26;color:var(--muted,#a3abba);box-shadow:none}
+}
+@media(prefers-reduced-motion:reduce){.sidebar .logo .protocol-tag{animation:none;border-color:rgba(var(--tag-rgb),.55);color:rgb(var(--tag-rgb));background:rgba(var(--tag-rgb),.07)}}
+.sectionhead .sub.protocol-feed-intro{font-size:11.2px;line-height:1.55;margin-top:5px}

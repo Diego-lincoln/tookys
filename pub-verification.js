@@ -8,6 +8,7 @@ Object.assign(I18N,{
  '':['','','',''],
  '':['','','',''],
  'Comentários':['Comments','Comentarios','Комментарии','评论'],
+ 'Siga o canal para sincronizar os comentários reais deste vídeo.':['Follow the channel to sync real comments on this video.','Sigue el canal para sincronizar los comentarios reales de este vídeo.','Подпишитесь на канал, чтобы синхронизировать реальные комментарии к видео.','关注频道以同步该视频的真实评论。'],
  'Carregar mais vídeos':['Load more videos','Cargar más videos','Загрузить ещё видео','加载更多视频'],
  'Carregar mais comentários':['Load more comments','Cargar más comentarios','Загрузить ещё комментарии','加载更多评论'],
  'Carregando vídeos…':['Loading videos…','Cargando videos…','Загрузка видео…','正在加载视频…'],
@@ -38,14 +39,21 @@ Object.assign(I18N,{
 const labels={unverified:'Não verificado',requested:'Aguardando envio manual',issued:'Código gerado; aguarde o envio',verified:'Contato verificado',expired:'Código expirado',locked:'Tentativas esgotadas'};
 const locale=()=>({pt:'pt-BR',en:'en-US',es:'es-ES',ru:'ru-RU',zh:'zh-CN'}[uiLanguage]||'en-US');
 const number=n=>Number(n).toLocaleString(locale());
+const viewNumber=n=>{const v=Number(n);const compact=(divisor,suffix)=>((Math.floor(v/divisor*10)/10).toLocaleString(locale(),{maximumFractionDigits:1}))+' '+suffix;return v>=1000000?compact(1000000,'MI'):v>=1000?compact(1000,'mil'):number(v);};
 let items=[],bank=[],page=0,more=true,loading=false,failed=false,loaded=false,revision=0,observer=null,panel=null,panelKey='';
+const pubVisible=p=>!window.TOOKYSModeration?.isBlocked(p.profileId,p.handle);
+const lastPubKey='tookys-pub-last-v1';
+let activePub=null;
 function act(name,id,label,cls='secondary'){
  return '<button type="button" class="'+cls+'" data-pub-action="'+name+'"'+(id?' data-pub-id="'+esc(id)+'"':'')+'>'+esc(label)+'</button>';
 }
 function pubMetrics(p){
- const m=p.metrics;
- const stat=(ico,n,label)=>'<span class="pub-stat" title="'+esc(T(label))+'" aria-label="'+esc(number(n)+' '+T(label))+'">'+icon(ico)+' <b>'+number(n)+'</b></span>';
- const comments='<button type="button" class="pub-comments-button pub-stat" data-pub-action="comments" data-pub-id="'+esc(p.id)+'" title="'+esc(T('Comentários'))+'" aria-label="'+esc(number(m.comments)+' '+T('Comentários'))+'">'+icon('comment')+' <b>'+number(m.comments)+'</b></button>';
+ const m={...p.metrics};
+ if(p.simulated===false&&p.postId&&postForId(p.postId)){
+  const real=socialCounts(p.postId);m.likes=real.likes;m.comments=real.comments.length;
+ }
+ const stat=(ico,n,label)=>'<span class="pub-stat" title="'+esc(T(label))+'" aria-label="'+esc(number(n)+' '+T(label))+'">'+icon(ico)+' <b>'+(ico==='eye'?viewNumber(n):number(n))+'</b></span>';
+ const comments='<button type="button" class="pub-comments-button pub-stat" data-pub-action="comments" data-pub-id="'+esc(p.id)+'" aria-label="'+esc(number(m.comments)+' '+T('Comentários'))+'" style="display:inline-flex;align-items:center;gap:5px;white-space:nowrap;text-decoration:none"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:inline-block;flex:none;vertical-align:middle"><path d="M20 11.5a8 8 0 0 1-8 8H4l1.5-4A8 8 0 1 1 20 11.5Z"/></svg><b>'+number(m.comments)+'</b></button>';
  return '<div class="pub-metrics">'+stat('heart',m.likes,'')+comments+stat('eye',m.views,'')+'<small class="pub-demo-label">'+esc(T(''))+'</small></div>';
 }
 function itemCard(p){
@@ -70,9 +78,9 @@ function mount(){
  const key=[uiLanguage,revision,loading,failed,loaded,more].join('|');
  if(!panel||panelKey!==key){
   panel=document.createElement('section');panel.className='pub-section';panel.id='pubCatalog';panelKey=key;
-  panel.innerHTML='<h2>'+esc(T('Vídeos turbinados'))+'</h2><div class="grid">'+items.map(itemCard).join('')+'</div><div class="pub-load">'+(loading?'<span role="status">'+esc(T('Carregando vídeos…'))+'</span>':failed?act('more','',T('Catálogo indisponível. Tentar novamente.')):more?act('more','',T('Carregar mais vídeos')):'')+'</div>';
+  panel.innerHTML='<h2>'+esc(T('Vídeos turbinados'))+'</h2><div class="grid">'+items.filter(pubVisible).map(itemCard).join('')+'</div><div class="pub-load">'+(loading?'<span role="status">'+esc(T('Carregando vídeos…'))+'</span>':failed?act('more','',T('Catálogo indisponível. Tentar novamente.')):more?act('more','',T('Carregar mais vídeos')):'')+'</div>';
  }
- if(loaded&&!items.length&&!loading&&!failed){panel.remove();return;}
+ if(loaded&&!items.some(pubVisible)&&!loading&&!failed){panel.remove();return;}
  if(!panel.isConnected){const h=main.querySelector('.sectionhead');if(h)h.after(panel);else main.prepend(panel);}
  observePanel();
 }
@@ -80,13 +88,16 @@ async function loadNext(){
  if(loading||!more)return;
  loading=true;failed=false;mount();
  try{
-  const res=await fetch('pub-feed.php?page='+(page+1),{cache:'no-store',credentials:'same-origin'});
-  const j=await res.json();if(!res.ok||!j.ok||!j.simulated||!Array.isArray(j.items)||j.page!==page+1)throw Error('catalog');
-  const valid=j.items.filter(p=>p.simulated===true&&/^[a-f0-9]{64}$/.test(p.id)&&/^pub\/[A-Za-z0-9%_.!~*()'-]+\.mp4$/i.test(p.url)&&/^[a-z0-9_.]{3,24}$/.test(p.handle)&&typeof p.title==='string'&&typeof p.description==='string'&&p.metrics);
-  const seen=new Set(items.map(p=>p.id));items.push(...valid.filter(p=>!seen.has(p.id)));
+  let previous=[];try{previous=JSON.parse(sessionStorage.getItem(lastPubKey)||'[]');if(!Array.isArray(previous))previous=[];}catch{}
+  const exclude=previous.filter(id=>typeof id==='string'&&/^[a-f0-9]{64}$/.test(id)).slice(0,30).join(',');
+  const res=await fetch('pub-feed.php?exclude='+encodeURIComponent(exclude),{cache:'no-store',credentials:'same-origin'});
+  const j=await res.json();if(!res.ok||!j.ok||!Array.isArray(j.items)||j.page!==1)throw Error('catalog');
+  const valid=j.items.filter(p=>(p.simulated===true||p.simulated===false&&/^[a-f0-9]{64}$/.test(p.postId))&&/^[a-f0-9]{64}$/.test(p.id)&&/^pub-media\.php\?file=[A-Za-z0-9%_.!~*()'-]+\.mp4$/i.test(p.url)&&/^[a-z0-9_.]{3,24}$/.test(p.handle)&&typeof p.title==='string'&&typeof p.description==='string'&&p.metrics);
+  const seen=new Set();items=valid.filter(p=>!seen.has(p.id)&&seen.add(p.id)).slice(0,30);
+  try{sessionStorage.setItem(lastPubKey,JSON.stringify(items.map(p=>p.id)))}catch{}
   if(Array.isArray(j.emojiBank))bank=j.emojiBank.filter(v=>typeof v==='string');
-  page=j.page;more=j.hasMore===true;loaded=true;revision++;
- }catch(e){failed=true;}finally{loading=false;mount();}
+  page=1;more=false;loaded=true;revision++;
+ }catch(e){failed=true;}finally{loading=false;mount();document.dispatchEvent(new Event('tookys-pub-catalog'));}
 }
 const priorRender=render;
 render=function(...args){
@@ -98,9 +109,17 @@ render=function(...args){
  return result;
 };
 function pubPlay(p){
+ if(!pubVisible(p))return;activePub=p;
  const dlg=$('#player');if(dlg.open){closeVideo();return;}
  $('#playerBody').innerHTML='<div class="watch-media"><video src="'+esc(p.url)+'" controls playsinline preload="metadata"></video></div><div class="watch-footer"><strong>'+esc(p.title)+'</strong>'+pubMetrics(p)+'</div>';
- dlg.showModal();const v=$('#playerBody video');v.addEventListener('ended',()=>{closeVideo();go('home')},{once:true});v.play().catch(()=>{});
+ dlg.showModal();const v=$('#playerBody video');
+ if(p.simulated===false&&p.postId){
+  let counted=false;
+  const countView=()=>{if(counted||!Number.isFinite(v.currentTime)||v.currentTime<Math.min(2,v.duration||2))return;counted=true;
+   fetch('first-video.php',{method:'POST',headers:{'Content-Type':'application/json','X-SYNK-Protocol':'4'},body:JSON.stringify({action:'view',post:p.postId}),cache:'no-store',credentials:'same-origin'}).then(r=>r.json()).then(j=>{if(j.ok&&Number.isSafeInteger(j.views)){p.metrics.views=j.views;revision++;if(activePub===p){const footer=$('#playerBody .watch-footer .pub-metrics');if(footer)footer.outerHTML=pubMetrics(p);}mount();}}).catch(()=>{});
+  };v.addEventListener('timeupdate',countView);v.addEventListener('ended',countView,{once:true});
+ }
+ v.addEventListener('ended',()=>{closeVideo();go('home')},{once:true});v.play().catch(()=>{});
 }
 function demoComment(p,n){
  if(!bank.length)return '';
@@ -118,18 +137,44 @@ function appendComments(){
  box.append(fragment);commentOffset=end;const btn=$('#pubCommentMore');if(btn)btn.hidden=!bank.length||end>=p.metrics.comments;
 }
 function pubComments(p){
+ if(!pubVisible(p))return;
+ if(p.simulated===false){
+  if(p.postId&&postForId(p.postId)){showComments(p.postId);return;}
+  openModal('<h2>'+esc(T('Comentários'))+' · 0</h2><p class="sub">'+esc(T('Siga o canal para sincronizar os comentários reais deste vídeo.'))+'</p>');return;
+ }
  openComments=p;commentOffset=0;openModal('<h2>'+esc(T(''))+' · '+number(p.metrics.comments)+'</h2><div id="pubCommentRows" class="pub-comment-rows"></div><button class="secondary" id="pubCommentMore" data-pub-action="comment-more">'+esc(T('Carregar mais comentários'))+'</button>');if(bank.length)appendComments();else $('#pubCommentMore').hidden=true;
 }
 document.addEventListener('click',e=>{
  const b=e.target.closest?.('[data-pub-action]');if(!b)return;
  e.preventDefault();e.stopImmediatePropagation();
- const a=b.dataset.pubAction,p=items.find(x=>x.id===b.dataset.pubId);
+ const a=b.dataset.pubAction,p=items.find(x=>x.id===b.dataset.pubId&&pubVisible(x));
  if(a==='more')loadNext();
  else if(a==='comment-more')appendComments();
  else if(p&&a==='play')pubPlay(p);
  else if(p&&a==='comments')pubComments(p);
  else if(p&&a==='profile')(async()=>{if(p.profileId&&!ONLINE.available&&onlineEnabled())await onlineBoot();await lookupInput(p.profileId||p.handle)})().catch(err=>toast(err.message,true));
 },true);
+// Read-only adapter: the Reels screen uses the same random public catalog as the home feed.
+window.TOOKYSPubCatalog=Object.freeze({
+ list:()=>items.filter(pubVisible).slice(),
+ status:()=>({loaded,loading,failed}),
+ ensure:()=>{if(!loaded&&!loading&&!failed)return loadNext();},
+ retry:()=>{if(!loading){more=true;failed=false;return loadNext();}},
+ comments:id=>{const p=items.find(x=>x.id===id&&pubVisible(x));if(p)pubComments(p);},
+ recordView:async id=>{
+  const p=items.find(x=>x.id===id&&pubVisible(x));
+  if(!p||p.simulated!==false||!p.postId)return null;
+  const r=await fetch('first-video.php',{method:'POST',headers:{'Content-Type':'application/json','X-SYNK-Protocol':'4'},body:JSON.stringify({action:'view',post:p.postId}),cache:'no-store',credentials:'same-origin'});
+  const j=await r.json();if(r.ok&&j.ok&&Number.isSafeInteger(j.views)){p.metrics.views=j.views;revision++;mount();return j.views;}return null;
+ }
+});
+document.addEventListener('tookys-first-video-ready',()=>{loaded=false;more=true;failed=false;loadNext();});
+document.addEventListener('tookys-moderation-change',()=>{
+ if(activePub&&!pubVisible(activePub)&&$('#player')?.open){closeVideo();activePub=null;}
+ if(openComments&&!pubVisible(openComments)&&$('#pubCommentRows')){closeModal();openComments=null;}
+ revision++;mount();
+});
+document.addEventListener('DOMContentLoaded',()=>$('#player')?.addEventListener('close',()=>{activePub=null;}));
 // Manual OTP: synchronize authorized contact details before every operation.
 async function verifySession(){
  if(!ONLINE.available)await onlineBoot();

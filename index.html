@@ -3,12 +3,22 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#10141d"><meta name="description" content="Sua rede. Suas regras. Seus dados. Rede social de vídeos P2P.">
-<title>TOOKYS — Rede social P2P</title><link rel="icon" type="image/x-icon" href="favicon.ico"><link rel="manifest" href="manifest.webmanifest"><link rel="stylesheet" href="style.css?v=9.4">
+<title>TOOKYS — Open Social Network Protocol</title><link rel="icon" type="image/x-icon" href="favicon.ico"><link rel="manifest" href="manifest.webmanifest"><link rel="stylesheet" href="style.css?v=9.4">
 <link rel="stylesheet" href="pub-verification.css?v=9.5.1">
+<link rel="stylesheet" href="protocol-brand.css?v=9.9">
+<link rel="stylesheet" href="reels-flow.css?v=1.0.0">
 </head>
 <body>
 <aside class="sidebar" id="sidebar">
-  <a class="logo" href="#home"><span class="logomark"><i></i><i></i><i></i></span><span>TOOKYS<span class="logoDot">.</span><small data-i18n="REDE SOCIAL P2P">REDE SOCIAL P2P</small><small class="brand-note" data-i18n="DESCENTRALIZADA">DESCENTRALIZADA</small><small class="brand-note brand-ai" data-i18n="VALORIZAMOS A IA">VALORIZAMOS A IA</small></span></a>
+  <a class="logo protocol-brand" href="#home" aria-label="TOOKYS">
+    <span class="protocol-brand-row"><span class="logomark"><i></i><i></i><i></i></span><span class="protocol-wordmark">TOOKYS<span class="logoDot">.</span></span></span>
+    <span class="protocol-brand-tags">
+      <small class="protocol-tag" data-i18n="REDE SOCIAL P2P">REDE SOCIAL P2P</small>
+      <small class="protocol-tag" data-i18n="DESCENTRALIZADA">DESCENTRALIZADA</small>
+      <small class="protocol-tag" data-i18n="VALORIZAMOS IA">VALORIZAMOS IA</small>
+      <small class="protocol-tag">Open Social Network Protocol</small>
+    </span>
+  </a>
   <nav id="nav">
     <button data-tab="home" class="navitem active"><span class="ico" data-icon="home"></span> <span data-i18n="Início">Início</span></button>
     <button data-tab="reels" class="navitem"><span class="ico" data-icon="reels"></span> <span data-i18n="Reels">Reels</span></button>
@@ -23,6 +33,8 @@
     <button data-tab="settings" class="navitem"><span class="ico" data-icon="settings"></span> <span data-i18n="Configurações">Configurações</span></button>
     <button data-tab="support" class="navitem"><span class="ico" data-icon="heart"></span> <span data-i18n="Support TOOKYS">Support TOOKYS</span></button>
     <button data-tab="about" class="navitem"><span class="ico" data-icon="shield"></span> <span data-i18n="Sobre o TOOKYS">Sobre o TOOKYS</span></button>
+    <button data-tab="terms" class="navitem"><span class="ico" data-icon="shield"></span> <span data-i18n="Termos de Uso">Termos de Uso</span></button>
+    <a class="navitem" href="https://github.com/Diego-lincoln/tookys" target="_blank" rel="noopener noreferrer" style="text-decoration:none"><span class="ico" data-icon="network"></span> <span data-i18n="Código fonte · GitHub">Código fonte · GitHub</span></a>
   </nav>
   <div class="language-control"><label for="languageSelect" data-i18n="Idioma">Idioma</label><select id="languageSelect" data-i18n-aria="Idioma" aria-label="Idioma"><option value="pt">Português</option><option value="en" selected>English</option><option value="es">Español</option><option value="ru">Русский</option><option value="zh">简体中文</option></select></div>
   <div class="sidebarbottom"><div class="nodecard"><span class="statusdot" id="sidebarDot"></span><div><b id="nodeLabel">Modo local</b><small id="nodeDetail">Seus dados neste dispositivo</small></div></div><button id="identityButton" class="identitybtn" data-action="identity"><div id="myAvatar" class="avatar">?</div><div><b id="myName">Sua identidade</b><small id="myHandle">Criar perfil</small></div><span class="ico" data-icon="chevron"></span></button></div>
@@ -40,5 +52,10 @@
 <div id="toast" role="status" aria-live="polite"></div>
 <script src="app.js?v=9.4-tookys" defer></script>
 <script src="account-tools.js?v=9.4" defer></script>
-<script src="pub-verification.js?v=9.5.1" defer></script>
+<script src="pub-verification.js?v=1.0.0" defer></script>
+<script src="registration-guard.js?v=9.8" defer></script>
+<script src="moderation-guard.js?v=9.7" defer></script>
+<script src="protocol.js?v=1.0.0" defer></script>
+<script src="first-video.js?v=9.9" defer></script>
+<script src="reels-flow.js?v=1.0.0" defer></script>
 </body></html>
