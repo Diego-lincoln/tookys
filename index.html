@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#10141d"><meta name="description" content="Sua rede. Suas regras. Seus dados. Rede social de vídeos P2P.">
+<title>TOOKYS — Rede social P2P</title><link rel="icon" type="image/x-icon" href="favicon.ico"><link rel="manifest" href="manifest.webmanifest"><link rel="stylesheet" href="style.css?v=9.4">
+<link rel="stylesheet" href="pub-verification.css?v=9.5.1">
+</head>
+<body>
+<aside class="sidebar" id="sidebar">
+  <a class="logo" href="#home"><span class="logomark"><i></i><i></i><i></i></span><span>TOOKYS<span class="logoDot">.</span><small data-i18n="REDE SOCIAL P2P">REDE SOCIAL P2P</small><small class="brand-note" data-i18n="DESCENTRALIZADA">DESCENTRALIZADA</small><small class="brand-note brand-ai" data-i18n="VALORIZAMOS A IA">VALORIZAMOS A IA</small></span></a>
+  <nav id="nav">
+    <button data-tab="home" class="navitem active"><span class="ico" data-icon="home"></span> <span data-i18n="Início">Início</span></button>
+    <button data-tab="reels" class="navitem"><span class="ico" data-icon="reels"></span> <span data-i18n="Reels">Reels</span></button>
+    <button data-tab="discover" class="navitem"><span class="ico" data-icon="search"></span> <span data-i18n="Explorar">Explorar</span></button>
+    <button data-tab="following" class="navitem"><span class="ico" data-icon="users"></span> <span data-i18n="Seguindo">Seguindo</span> <span id="followingCount" class="count"></span></button>
+    <button data-tab="saved" class="navitem"><span class="ico" data-icon="bookmark"></span> <span data-i18n="Salvos">Salvos</span></button>
+    <button data-tab="messages" class="navitem"><span class="ico" data-icon="comment"></span> <span data-i18n="Contacts and friends">Contacts and friends</span></button>
+    <div class="navlabel" data-i18n="SEU NÓ">SEU NÓ</div>
+    <button data-tab="channel" class="navitem"><span class="ico" data-icon="user"></span> <span data-i18n="Meu canal">Meu canal</span></button>
+    <button data-tab="producer" class="navitem"><span class="ico" data-icon="bot"></span> <span data-i18n="Central do produtor">Central do produtor</span></button>
+    <button data-tab="network" class="navitem"><span class="ico" data-icon="network"></span> <span data-i18n="Rede P2P">Rede P2P</span> <span id="peerCount" class="count">0</span></button>
+    <button data-tab="settings" class="navitem"><span class="ico" data-icon="settings"></span> <span data-i18n="Configurações">Configurações</span></button>
+    <button data-tab="support" class="navitem"><span class="ico" data-icon="heart"></span> <span data-i18n="Support TOOKYS">Support TOOKYS</span></button>
+    <button data-tab="about" class="navitem"><span class="ico" data-icon="shield"></span> <span data-i18n="Sobre o TOOKYS">Sobre o TOOKYS</span></button>
+  </nav>
+  <div class="language-control"><label for="languageSelect" data-i18n="Idioma">Idioma</label><select id="languageSelect" data-i18n-aria="Idioma" aria-label="Idioma"><option value="pt">Português</option><option value="en" selected>English</option><option value="es">Español</option><option value="ru">Русский</option><option value="zh">简体中文</option></select></div>
+  <div class="sidebarbottom"><div class="nodecard"><span class="statusdot" id="sidebarDot"></span><div><b id="nodeLabel">Modo local</b><small id="nodeDetail">Seus dados neste dispositivo</small></div></div><button id="identityButton" class="identitybtn" data-action="identity"><div id="myAvatar" class="avatar">?</div><div><b id="myName">Sua identidade</b><small id="myHandle">Criar perfil</small></div><span class="ico" data-icon="chevron"></span></button></div>
+</aside>
+<div class="app">
+  <header class="topbar">
+    <button class="mobile-menu iconbtn" data-action="menu" aria-label="Menu" data-i18n-aria="Menu"><span class="ico" data-icon="menu"></span></button>
+    <form id="searchForm" class="searchbar"><span class="ico" data-icon="search"></span><input id="searchInput" autocomplete="off" placeholder="Buscar nome, @usuário, telefone, e-mail ou ID" data-i18n-placeholder="Buscar nome, @usuário, telefone, e-mail ou ID" aria-label="Pesquisar perfis" data-i18n-aria="Pesquisar perfis"><kbd>Enter</kbd></form>
+    <div class="topactions"><button class="iconbtn" data-action="notifications" aria-label="Notificações" data-i18n-aria="Notificações"><span class="ico" data-icon="bell"></span><span id="notifDot" hidden></span></button><button class="primary publish" data-action="publish"><span class="ico" data-icon="plus"></span> <span data-i18n="Create a post">Create a post</span></button></div>
+  </header>
+  <main class="main"><div id="content"></div><aside class="rightbar" id="rightbar"></aside></main>
+</div>
+<dialog id="modal"><form method="dialog"><button class="close" aria-label="Fechar" data-i18n-aria="Fechar">×</button></form><div id="modalBody"></div></dialog>
+<dialog id="player" aria-label="Reprodutor de vídeo" data-i18n-aria="Reprodutor de vídeo"><button class="watch-close" data-action="watch-close" aria-label="Voltar ao feed" data-i18n-aria="Voltar ao feed">×</button><div id="playerBody"></div></dialog>
+<div id="toast" role="status" aria-live="polite"></div>
+<script src="app.js?v=9.4-tookys" defer></script>
+<script src="account-tools.js?v=9.4" defer></script>
+<script src="pub-verification.js?v=9.5.1" defer></script>
+</body></html>
