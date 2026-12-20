@@ -59,3 +59,12 @@ TOOKYS is a step toward an internet where creators can build their own communiti
 One creator. One independent node. An open world of connected communities.
 
 https://tookys.com/
+
+Help us develop the world’s only 100% decentralized social network that actually works. Let’s put an end to Instagram, Facebook, and YouTube—platforms that seek to control us by dictating what we can post and what we are forced to watch. These failed, broken networks exploit us: we create the content, yet we still have to pay these pieces of TRASH just to get our own content delivered to our own followers. Please consider making a donation in USDT or Bitcoin to the wallets below:
+
+USDT (Ethereum ERC20 or BNB)
+0x0e79B11e461EC4c8DEd3De43f58bb9b74561F185
+USDT (Solana)
+2fDx7JriMnzHP48wGsy6SqwnShgRqbCxpGVk8gk5i2ch
+Bitcoin
+1DiegoU6ETJXK9hNWVTeuK4Y8fkksPnEnK
