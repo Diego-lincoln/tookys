@@ -2,303 +2,222 @@
 
 **Your network. Your content. Your freedom.**
 
-**Decentralized social networking · P2P delivery · Fast public feed · Shared media servers · Creator monetization · AI-friendly creation**
+Decentralized social networking · Peer-to-peer delivery · Immediate public feed · Shared media catalogs · Portable identities · Creator monetization · AI-friendly creation
 
-[Official website](https://tookys.com/) · [Original source repository](https://github.com/Diego-lincoln/tookys) · [License](LICENSE) · [Contribute](https://github.com/Diego-lincoln/tookys/issues)
+[Official website](https://tookys.com/) · [Original repository](https://github.com/Diego-lincoln/tookys) · [License](LICENSE) · [Report an issue](https://github.com/Diego-lincoln/tookys/issues)
 
-> **Project notice (December 2026):** This document describes the TOOKYS product model, published source-code components, and operating policies reported by the project. Features operating on tookys.com or other deployed nodes may be newer than the code in this public repository. Claims about end-to-end encryption, universal content replication, uptime, identity verification, token market performance and revenue distribution must be independently tested or audited before being treated as technical guarantees.
+Created by **Diego Lincoln**, with development collaboration from **CELI AI**.
 
 ## Why TOOKYS?
 
-TOOKYS is a decentralized social networking initiative created by **Diego Lincoln**, with development collaboration from **CELI AI**. It aims to let creators run independent communities, retain control of their audiences, and share content without depending exclusively on a single centralized social media provider.
+TOOKYS is a decentralized social networking project that gives creators the tools to operate independent communities, maintain their own identities and audiences, and distribute content without relying exclusively on a single media platform. OSNP is the project's approach to signed identities, discovery, peer communication and shared media distribution.
 
-The **Open Social Network Protocol (OSNP)** is the project's approach to identity, discovery, video distribution and interoperability between participating nodes. Its multi-path design combines direct **WebRTC peer-to-peer connections**, **encrypted HTTPS transport and fallback**, and **shared public-media servers**. This is intended to provide both creator autonomy and an immediate, usable feed for ordinary viewers.
+TOOKYS combines peer-to-peer communication with an immediately accessible public catalog. It welcomes lawful AI-generated and AI-assisted content; the use of AI alone should not determine a creator's visibility. The goal is organic creator-to-follower delivery without requiring payment to reach existing followers. The official public feed nevertheless uses a transparent selection algorithm and applies safety and eligibility policies. No specific number of views, uninterrupted availability or earnings is guaranteed.
 
-| Capability | TOOKYS approach |
-| --- | --- |
-| Independent creator networks | Self-hosting, personal domains, independent nodes and optional interconnection. |
-| Fast, accessible feed | Public video catalogs hosted on available servers can load without waiting for a live P2P session. |
-| P2P distribution | Participating creator/follower devices can exchange media directly and make authorized copies available to other peers. |
-| Server federation | Participating hosted `pub` catalogs can contribute approved public videos to discovery. |
-| Open and auditable development | Public source code and documented protocol behavior; production deployments still require independent assessment. |
-| AI-friendly publishing | Content is not disfavored **solely** because AI was used to create or improve it. |
-| Organic reach | A creator-first delivery policy, without pay-to-reach requirements for existing followers; availability and reach cannot be guaranteed for every device and network condition. |
-| Creator monetization | Low stated eligibility threshold and an advertising-revenue sharing model. |
-| Safety and accountability | Platform policies, content review, anti-fraud enforcement and applicable law still apply. |
+The source is publicly available under the custom [TOOKYS Open Social Network License](LICENSE). Its attribution requirements apply to public deployments and derivatives.
 
-TOOKYS rejects the notion that creators should be required to pay for access to their own audiences. Its ambition is to compete with centralized social platforms—including Instagram, Facebook, YouTube, TikTok and Kwai—by offering a transparent, independent alternative that welcomes legitimate AI-assisted work. Predictions about the future of competing platforms are opinions, not established facts.
-
-## How the network works
+## Network architecture
 
 ```text
-               +-----------------------------+
-               |  TOOKYS.COM DISCOVERY / FEED |
-               |  approved public video index |
-               +--------------+--------------+
-                              |
-                   HTTPS catalog discovery
-                              |
-          +-------------------+-------------------+
-          |                   |                   |
-    +-----v------+      +-----v------+      +-----v------+
-    | Shared pub |      | Creator's  |      | Other pub  |
-    | repository |      | domain/pub |      | repository |
-    +-----+------+      +-----+------+      +-----+------+
-          |                   |                   |
-          +-------------------+-------------------+
-                              |
-                       Immediate feed
-                              |
-                      +-------v-------+
-                      | Viewer device |
-                      +-------+-------+
-                              |
-                  WebRTC P2P / HTTPS fallback
-                              |
-            +-----------------+-----------------+
-            |                                   |
-       +----v-----+                        +----v-----+
-       | Creator  |<---- authorized -----> | Follower |
-       | device   |      media copies     | devices  |
-       +----------+                        +----------+
+               Independent creator and follower devices
+              +----------------------------------------+
+              | Signed identities, events, local media  |
+              +-------------------+--------------------+
+                                  |
+                 WebRTC / encrypted HTTPS relay
+                                  |
+                      Optional hosted directory
+                                  |
+     +----------------------------+---------------------------+
+     |                            |                           |
+ Shared public media         Creator domain             Other configured
+   server /pub                  /pub                    catalog servers
+     |                            |                           |
+     +----------------------------+---------------------------+
+                                  |
+                  Immediate public discovery feed
 ```
 
-**Two complementary distribution paths:**
+The two distribution paths complement each other:
 
-1. **Fast Feed (public catalog).** The ordinary viewer can receive videos from online shared repositories immediately, without waiting for a creator's smartphone, a peer handshake or the originating independent server to come online. This solves a major usability problem faced by purely live-P2P feeds. Availability is dependent on the health, capacity and reachability of the catalog/media infrastructure.
-2. **P2P creator feed.** A creator retains their own feed and identity. When a follower subscribes and participating peers connect, eligible video files can be transferred directly to follower devices using WebRTC data channels, with HTTPS transport when needed. Authorized replicated copies may then help serve media when the original creator is offline. A phone can act as a participating node **while its browser/app, permissions, storage and connectivity allow it**; not every smartphone is continuously available as a server.
+- **P2P creator feeds:** available peers can exchange media using WebRTC data channels, with an encrypted HTTPS relay fallback. Media stored on participating follower devices can help make a creator's publications available when the original device is offline, provided the copies have actually been transferred and participating devices are reachable.
+- **Immediate public feed:** online media repositories provide a rotating public catalog without waiting for a peer connection. This improves perceived availability and time to first playback. Availability depends on reachable servers, browser behavior, network capacity and media rights.
+- **Independent hosting:** compatible nodes can run under different domains. The optional signed-profile federation implementation submits public profile announcements and withdrawals to the official directory. It is not a general-purpose replicated blockchain or a fully trustless federation.
 
-Publishing and receiving content does not require uploading **every video** to one mandatory central media store. At the same time, the official fast-feed index and optional shared repositories do perform discovery, moderation and caching functions. TOOKYS does **not** claim that its official public feed is completely free from moderation or indexing rules.
+A smartphone can participate as a node while its browser/app is active, authorized and connected; it is not guaranteed to operate as an always-on server. Following a creator does not guarantee that every historical file has been downloaded.
 
-## Shared servers, online catalogs and `pub` directories
+## Published capabilities
 
-TOOKYS describes a server-sharing mechanism through which a creator with an active website on any internet domain may make a public media directory available for discovery.
+The December 2026 repository includes the main web application, PHP/SQLite backend, progressive web app (PWA) components, groups, monetization, token-order modules, and the local metadata screening components.
 
-**Publisher integration (catalog version 2):**
-
-1. Operate a publicly reachable website on a domain you control, with HTTPS enabled.
-2. Create a directory named `pub` on that website (for example, `https://example.com/pub/`).
-3. Upload public video files for which you have publication and distribution rights.
-4. Install the published **[`tookys-catalog.php`](tookys-catalog.php)** endpoint in the parent directory of `pub/`. The catalog recognizes nonempty, readable MP4 files named `username-title.mp4` (underscores in titles are supported).
-5. Make the catalog reachable to the TOOKYS indexing system and complete any required registration or review procedure.
-6. Subject to technical checks and moderation approval, eligible videos may be included in the tookys.com public discovery catalog.
-
-**Published implementation:** `tookys-catalog.php` now exposes a JSON version-2 catalog through GET, with up to 30 weighted-random records, publication timestamps, first-video flags and recorded metrics. Standalone catalogs expose filenames; full TOOKYS installations use the local `pub-media.php` endpoint and apply local moderation rules. An optional POST playback report is restricted to configured origins; standalone view counts use short-window IP-based deduplication and private metric storage. These counts are not independently verified human views. The published catalog endpoint does not itself enroll a server or approve its content in the official index. The official cross-server ingestion, approval and removal workflow needs separate documentation and testing. Do not assume installation alone guarantees indexing.
-
-Participating servers retain responsibility for infrastructure security, file rights, bandwidth, storage, takedown handling and compliance with applicable law. A functioning public HTTPS catalog is a complement to—not a replacement for—P2P delivery.
-
-## Immediate Feed and fair onboarding
-
-The TOOKYS fast-feed model is designed to provide video discovery even when direct P2P sessions are unavailable. Shared media repositories help sustain a public catalog; the official application can retrieve a rotating selection of videos without waiting for each source creator to be online.
-
-The published source includes weighted-random sampling of **up to 30 videos** and a first-video recommendation workflow. Recent publications receive higher selection weights, with an additional boost for eligible first videos; older videos remain eligible. Previously seen IDs are deprioritized and may recur when there are insufficient new candidates. This is a transparent selection algorithm, not a guarantee of identical reach. The project states that a newly registered creator's **first eligible public video** is copied into a shared `pub` recommendation repository. The intention is to give newcomers a genuine opportunity to be seen alongside established creators, without requiring paid promotion.
-
-Only an eligible **public** first video is considered for this workflow. Private media, photographs and later public videos are not automatically included in that same first-video recommendation process. Eligibility, user deletion and safety rules apply. **Equal eligibility for distribution does not mean identical view counts, guaranteed impressions or identical earnings.**
-
-The feed is designed to avoid arbitrary suppression of lawful AI-generated videos and to favor creator-to-follower discovery rather than undisclosed pay-to-play ranking. The local `pub-feed.php` still returns explicitly flagged simulated engagement for legacy directory videos, unlike `tookys-catalog.php`, which reports recorded playback counts. Such demonstration metrics must never be presented as real engagement or used for payouts. A complete technical audit of selection, moderation, caching and delivery behavior remains necessary before asserting the absence of all algorithmic filtering.
-
-## P2P follow relationships, replication and availability
-
-Each participating creator profile represents an identifiable publishing source. A follower relationship is intended to allow discovery and exchange of the creator's authorized video library across connected devices.
-
-- Media can transfer over direct WebRTC data channels between available peers.
-- HTTPS can provide a fallback path when a direct P2P connection is not possible.
-- A follower may store an authorized copy and, where enabled and permitted, assist later distribution to other participating peers.
-- An original upload does not need to remain on a central TOOKYS media server for every subsequent playback.
-- Replication depends on actual delivery, consent, application/storage behavior, connectivity and available peers. Following someone alone **does not guarantee** that all historical videos have already transferred or will remain available forever.
-- Copyright, privacy preferences, withdrawal/deletion requests, device storage limits and abuse prevention must be respected by all replication paths.
-
-This model seeks to make a creator's audience a resilient distribution network while recognizing that online shared catalogs can provide more predictable first-load performance.
-
-## Identity, portable ID-KEY and security
-
-TOOKYS implements cryptographically verifiable public profile cards and signed publication records. The published `federation.php` and `federation-inbox.php` implement optional HTTPS submission of signed public profiles from independent installations to the official tookys.com directory, with an outbox, retries and signed withdrawal. This is hub-based profile discovery, not arbitrary server-to-server media replication. Private contact details and private keys are not replicated by this profile-federation mechanism. The **ID-KEY** is the project's user-facing identity export/import concept: a user should be able to retain a cryptographic identity while connecting to compatible TOOKYS networks on different domains.
-
-The design employs identity hashes and digitally signed records to establish authenticity, associate publications with their originating identity and help detect tampering. A chain of authenticated records can resemble some **hash-linked** features of blockchains; it must **not** be confused with the Bitcoin blockchain, Bitcoin's consensus algorithm or a fully replicated public ledger without separate proof.
-
-The project intends to secure communications and private data using appropriate encryption. **HTTPS/TLS encryption in transit is not the same as end-to-end encryption**, and signed or hashed data is not automatically confidential. No blanket assertion is made here that all identities or public and private messages are E2EE until the cryptographic design, key handling, endpoints and threat model have been independently verified.
-
-**Identity and accountability:** Published media may be associated with signed creator identifiers, supporting provenance and lawful abuse investigations. Cryptographic provenance alone does not prove the real-world identity of a natural person. Identification and disclosure of personal information must follow lawful process and privacy obligations. Content posted to distributed nodes or copied to follower devices may be difficult to erase completely; users should avoid distributing unlawful material and respect the laws of the jurisdictions concerned.
-
-Identity export files and private keys must never be published, transmitted to untrusted services or committed to GitHub.
-
-## Social experience
-
-The TOOKYS product encompasses:
-
-- Creator profiles, handles, follows and follower management.
-- Public video feeds, short-form Reels, photographs, likes, views, comments, sharing and saved content.
-- Direct messages between connected users, creators and followers.
-- Community groups with participation and administration controls.
-- Optional AI agents for follower approval and replies to selected interactions.
-- Account/contact verification workflows and moderation controls.
-- Language localization, responsive web interface and mobile-access initiatives.
-- Export/import functions intended to improve user and content portability.
-
-Message privacy, end-to-end encryption guarantees and group access controls should be assessed against the deployed version; do not assume that all communications are independently audited E2EE.
-
-## PRIVACY — paid creator content (18+)
-
-The project describes a dedicated **PRIVACY** area for creator-controlled, paid content. Its stated policy allows lawful **mild to moderate erotic material** published by verified adults **18 years or older**, subject to local law, platform approval and payment-provider rules.
-
-**Strict eligibility and safety rules:**
-
-- Only adults aged **18+** may publish paid adult-oriented material.
-- Minors are **not permitted** to access the PRIVACY area or make payments through tookys.com.
-- Content involving minors, exploitation, coercion, non-consensual imagery, trafficking, abuse, or any criminal conduct is prohibited.
-- Publishers must obtain required consent, possess distribution rights and comply with relevant age-verification and privacy obligations.
-- Payment and gated-access controls must enforce age restrictions; a stated age or simple checkbox alone is not a guarantee of age verification.
-- Paid content is not exempt from moderation, takedown requests or applicable law.
-
-The existence and effectiveness of production age-assurance, payment restrictions and content controls have **not been independently verified** in the public source reviewed. Independent operators must implement applicable safeguards before offering adult content or payments.
-
-## Public video safety policy
-
-All videos included in the tookys.com public feed, including videos submitted by independent `pub` servers, are subject to approval and applicable Terms of Use. The public feed excludes:
-
-- Child sexual abuse material and any sexual exploitation of minors.
-- Explicit sexual content in the general public feed.
-- Content promoting or instructing suicide, self-harm or dangerous acts.
-- Content promoting illegal drug distribution or criminal activity.
-- Direct incitement to violence, terrorism, threats or hateful violence.
-- Other harmful or unlawful content prohibited under applicable law or platform rules.
-
-Good-faith educational, documentary, artistic, journalistic and recovery-oriented discussion should not be conflated with promotion of harmful conduct; context and applicable policy matter. The PRIVACY area has its own 18+ restrictions, and **cannot** host unlawful content.
-
-Independent servers may set additional local rules. Inclusion in the official TOOKYS index is not automatic and may be refused or withdrawn after review.
-
-## Monetization — simplified creator eligibility
-
-TOOKYS publishes an SMIPC creator monetization module for eligibility, signed-event synchronization, public monetization badges and private financial records. The public implementation counts distinct, non-deleted public video media hashes and accepted followers; the project also describes a broader advertising-revenue policy.
-
-| Rule | Stated program policy |
+| Capability | Published components |
 | --- | --- |
-| Minimum publications | **25 distinct eligible public videos** in the published SMIPC code (`SM_VIDEOS=25`); the previously described 20-publication policy does not match this implementation. |
-| Minimum followers | **150 accepted followers** in the published code. |
-| Compliance | Creator must comply with the Terms of Use, monetization rules and applicable law. |
-| Revenue condition | Advertising revenue must actually be generated and attributable under the program. |
-| Creator revenue pool | **80% of eligible tookys.com advertising revenue**, according to the project's stated policy. |
-| Distribution basis | Each eligible creator's share of **verified valid views** relative to the qualifying total. |
-| Payout schedule | **First day of each month**, subject to accounting, verification and payment-operational constraints. |
-| Invalid traffic | Bot views, automation fraud, manipulation and other inauthentic traffic are excluded. |
+| Web UI, themes, PWA | `index.html`, `app.js`, `style.css`, `theme.js`, `sw.js`, `manifest.webmanifest` |
+| P2P, signed public directory, authenticated relay | `app.js`, `synk-api.php`, `protocol.js`, `tookys-api.php` |
+| Public feed and external media catalogs | `pub-feed.php`, `pub-media.php`, `tookys-catalog.php`, `pub-verification.js`, `external-servers/` |
+| First public video onboarding | `first-video.js`, `first-video.php`, `first-video-lib.php` |
+| Optional public-profile federation | `federation.php`, `federation-inbox.php` |
+| Direct messages and community groups | `app.js`, `groups.js`, `groups.css` |
+| Reels, profiles and account tools | `reels-flow.js`, `profile-polish.js`, `account-tools.js` |
+| Contact and duplicate-registration safeguards | `contact-verification.php`, `registration-guard.php`, `registration-guard.js` |
+| Moderation and administration | `admin.php`, `moderation-guard.php`, `moderation-status.php` |
+| Local video metadata screening | `safety-metadata.js`, `safety-client.js`, `safety-api.php`, `safety-lib.php` (integration work noted below) |
+| Creator monetization (SMIPC) | `monetization.js`, `monetization-api.php`, `monetization-lib.php`, `monetization-admin.php` |
+| TOOKYS token order management | `crypto-tookys.js`, `crypto-api.php`, `crypto-lib.php`, `crypto-admin.php` |
 
-### Published financial workflow
+The application also exposes creator profiles, follow relationships, public videos and photos, likes, comments, sharing, saved media, localized interfaces, identity export/import and optional creator automation. This table describes source components, not an independent production or security certification.
 
-The SMIPC backend supports automatic eligibility and administrative enable/block modes, signed event synchronization, a private PayPal email, credits for confirmed revenue, payout reservations, and manual confirmation or cancellation of payouts. Amounts are recorded in USD cents. It does not execute a PayPal transfer or implement an automatic 80% monthly revenue distribution in the files inspected. Administrative integration and scheduled settlement must be verified before advertising automated payments. The official website is the configured scope of the monetization API.
+## Shared servers and immediate feed
 
-### Illustrative calculation
+The public feed samples up to 30 videos using weighted random selection. Recent uploads are favored; an additional boost is given to eligible first public videos. Previously seen records are deprioritized, but may recur when there are insufficient alternatives. Older videos remain eligible.
 
-If the eligible advertising revenue for a month is **$10,000**, the stated 80% creator pool is **$8,000**. If one eligible creator has **5% of all verified, eligible views**, that creator's illustrative share is **$400**, before any applicable deductions, adjustments, taxes or payment fees. The actual payout depends on the program's accounting rules, settled revenue and valid-traffic verification; this is an example, not a guaranteed income.
+The published first-video workflow reserves a creator's first eligible public upload for the recommendation repository, providing a discovery opportunity to new creators without paid promotion. It does not automatically upload all later videos, private media or photographs to that repository. The local upload screening described below is separate from this existing first-public-video delivery path.
 
-### Anti-fraud enforcement
+### Publish a public media catalog
 
-Fake views, bot networks, collusive traffic, fabricated engagement, unauthorized automation and other policy abuses may result in demonetization, account suspension or termination. The project states that serious monetization violations are assessed **by human reviewers rather than solely by AI agents** and may lead to permanent exclusion, including restrictions on related accounts and devices where lawful and proportionate.
+1. Operate a website on a domain you control and enable HTTPS.
+2. Create a `pub/` directory on your website.
+3. Place approved, rights-cleared MP4 files in it, using filenames such as `username-video_title.mp4`.
+4. Install the standalone [catalog endpoint](external-servers/tookys-catalog.php) in the parent web directory, beside `pub/`. A full TOOKYS installation also provides [its integrated catalog](tookys-catalog.php).
+5. Confirm that `https://your-domain.example/tookys-catalog.php` returns public JSON and that authorized media is reachable.
+6. Request inclusion through the appropriate TOOKYS discovery/approval process.
 
-The project has proposed identity- and IP-related restrictions for severe violations. Such measures must comply with privacy law, proportionality, evidence standards and applicable review requirements; an unconditional claim of infallible human decisions or denial of legally required appeal rights is not appropriate. Enforcement decisions must be based on documented evidence and published rules.
+The version-2 catalog can provide video identifiers, playback URLs, timestamps, selection flags and available metrics. The published client discovers remote catalogs from configured origins; simply installing a catalog on an arbitrary new domain does not automatically enroll it. Catalog onboarding, approval, removal and interoperability should be documented for operators before promising automatic indexing.
 
-**Transparency:** Minimum eligibility does not guarantee revenue, payment or a specific number of impressions. The 80% allocation, verified-view formula, monthly settlement and human-review procedures are stated operating policies and are **not independently audited** in this README. The official Terms of Use and Monetization Policy govern the actual program.
+The official public catalog is subject to safety and lawful-content review. Each independent server remains responsible for media rights, uptime, storage, security and takedown handling.
 
-## TOOKYS token on Solana
+## Identity, encrypted communication and portability
 
-The project identifies **TOOKYS** as its cryptocurrency/token on the **Solana** blockchain, reportedly launched in **2026**.
+The code implements signed public profile cards and publication records. Cryptographic identifiers and media hashes help associate content with its originating identity and detect tampering. The portable identity export/import model (ID-KEY) is intended to let users retain their identity across compatible installations.
 
-**Supplied Solana token mint address:**
+The web application contains WebRTC transport and encrypted relay and direct-message paths using Web Crypto primitives, including ECDH P-256, HKDF and AES-GCM. Group messaging is built on the direct-message transport. Encrypted backup/export functionality is also present.
+
+These implementations are distinct from Bitcoin consensus or a public blockchain. HTTPS protects traffic in transit; it must not be confused with end-to-end encryption. Public profile federation sends signed public profile data, not private keys or raw private contact information. Cryptographic signatures establish control of an identity key, not necessarily the civil identity of a person.
+
+End-to-end confidentiality, authentication, key storage, group membership changes, cross-node portability, metadata exposure and deletion behavior should be independently audited. Distributed copies may be difficult to remove completely. Never publish identity exports, private keys, user records or backups.
+
+## Local video screening and account safety
+
+TOOKYS introduces **on-device textual metadata screening** for video publication on the official website.
+
+- The browser reads bounded portions of supported MP4/MOV, WebM and Ogg containers using local file APIs.
+- It checks metadata tags, the filename, the publication title and description for textual indicators of prohibited or concerning material.
+- Normal files are not uploaded merely to perform the metadata check. Missing, unreadable or unsupported tags are not, by themselves, a reason for suspension.
+- When indicators match, the official client attempts to submit the flagged video and evidence to the authenticated safety endpoint for private quarantine and temporary account suspension.
+- The safety library includes private case records, contact references, a video name, a content hash, review reasons, document states and encrypted storage for requested identity documents. The intended workflow is human review, not an automatic finding that an offence occurred.
+
+**Security integration status:** The published `index.html` loads both safety scripts, and `app.js` invokes the client screening hook. However, in the reviewed main-branch source, `synk-api.php` does not yet load/initialize `safety-lib.php`; the published `admin.php` does not expose the intended safety case and identity-document review interface, and the registration guard does not contain the birth-date workflow. Complete and test those connections before describing quarantine, date-of-birth persistence, document requests, age display or administrative review as operational in a clean deployment.
+
+Metadata matching does not analyze the actual visual scenes or audio, may flag legitimate educational or documentary material, and can be bypassed by modified clients. It must not be treated as conclusive evidence or a complete safety system. Quarantined files and identity documents must remain outside the public web root, accessible only to authorized reviewers. Establish access logs, retention/deletion rules, lawful handling and a review procedure.
+
+Support and security-review contact: **atm@tookys.com**.
+
+## Public content policy and PRIVACY
+
+The official public feed is intended to exclude unlawful or harmful content, including child sexual exploitation, explicit sexual material, promotion of suicide or self-harm, illicit drug activity, terrorism, violent threats and incitement to hatred or violence. Good-faith education, reporting, prevention and recovery discussions require contextual review. AI-assisted production is welcome when lawful, consensual and compliant with the same content rules.
+
+The proposed operating policy for **PRIVACY**, the creator paid-content area, permits lawful mild to moderate adult-oriented content by verified adults aged 18 or older, subject to applicable law and payment-provider requirements. Minors must not access this area or make payments through the official service. Exploitation, non-consensual content, content involving minors and unlawful material are prohibited. Where legally required, minor accounts may need validation through a legal guardian.
+
+The repository contains private-content publishing and subscription-related interfaces, but complete server-enforced age assurance and payment restrictions have not been verified. Do not deploy adult-content or payment features without effective age and consent safeguards and legal review.
+
+## Creator monetization — SMIPC
+
+The published SMIPC module implements eligibility checks, signed event synchronization, public monetization badges, private payout information and administrative accounting.
+
+| Item | Current published code / stated policy |
+| --- | --- |
+| Eligible public videos | At least **25 distinct eligible videos** (`SM_VIDEOS=25`) |
+| Accepted followers | At least **150** (`SM_FOLLOWERS=150`) |
+| Compliance | Subject to the platform's terms and monetization policy |
+| Advertising revenue share | Stated policy: **80%** of eligible advertising revenue for creators |
+| Allocation | Stated policy: proportion of verified eligible views |
+| Schedule | Stated policy: first day of each month, conditional on reconciliation and available funds |
+| Payout accounting | Private PayPal details, credits, reservations and manual payout confirmation/cancellation |
+
+If the intended minimum is 20 videos, the UI, API and eligibility constant must be aligned before announcing that threshold. The current implementation is 25, not 20.
+
+The published code does **not** establish that an automatic advertising-revenue pool, genuine-view verification or monthly payment job is operational. The 80% and monthly schedule are stated policies, not guaranteed payments. The dedicated administration module supports manual financial workflow; actual external transfers and settlement require verification.
+
+The local public feed still contains explicitly identified legacy demonstration engagement. These values must remain clearly distinguished from recorded metrics and must never be counted towards monetization. Recorded playback counts alone are not proof of genuine human views. Fraud, automated views and manipulation must be excluded under documented human-review and dispute procedures.
+
+## TOOKYS token and payment-order modules
+
+The source defines the TOOKYS token mint on Solana:
 
 ```text
 9oL71DzpFso5wGj9jNWb9nYATuUT2PWui17JKz7iSBhU
 ```
 
-[Inspect the supplied token address on Solscan](https://solscan.io/token/9oL71DzpFso5wGj9jNWb9nYATuUT2PWui17JKz7iSBhU)
+[View the configured mint on Solscan](https://solscan.io/token/9oL71DzpFso5wGj9jNWb9nYATuUT2PWui17JKz7iSBhU).
 
-The token mint address is the relevant identifier for a Solana token, rather than an Ethereum-style smart-contract address. Token creation, issuer attribution, trading history, liquidity, supply and 2026 price-performance claims should be verified independently on-chain. **The reported exceptional appreciation in 2026 has not been verified**, and no return, liquidity or future market performance is guaranteed. This section is informational, not an investment solicitation.
+The published crypto modules include order records, administrative configuration, Solana transaction checks and manual settlement, plus optional PIX and PayPal payment workflows with administrative reconciliation. Availability depends on deployment configuration, payment-provider approval and applicable rules. An order interface is not evidence of a completed transfer, exchange listing, liquidity or market value.
 
-The existence of a token does not by itself establish that it is integrated into creator payouts, access permissions or the TOOKYS protocol.
+The configured order price is not an independently verified market price. No appreciation, return or token utility is guaranteed. Token trading history, issuance, circulating supply and actual payment integrations require independent verification. This section describes software functionality and is not an investment solicitation.
 
-## Architecture and code organization
+## Mobile access
 
-The repository contains a PHP/web application with components such as:
+- The web application includes a manifest and service worker for PWA-style access.
+- [Android APK](TOOKYS.apk) and [Android source archive](TOOKYS-ANDROID-CODIGO-FONTE.zip) are included.
+- The [iOS directory](app_ios/) contains iOS project artifacts, including an unsigned IPA. An unsigned build is not an App Store release or proof of Apple distribution approval.
 
-| Component | Role in the published repository |
-| --- | --- |
-| `index.html` | Web application shell and user navigation. |
-| `protocol.js` | Protocol-facing interface strings and network/identity concepts. |
-| `pub-feed.php` | Public recommendation-feed catalog and sample selection. |
-| `pub-media.php` | Media access for the public repository. |
-| `tookys-catalog.php` | Standalone or integrated version-2 JSON catalog, weighted sampling and playback reports. |
-| `federation.php`, `federation-inbox.php` | Optional signed public-profile federation to the official directory. |
-| `monetization-api.php`, `monetization-lib.php`, `monetization.js`, `monetization.css` | SMIPC eligibility, badges and manual financial accounting modules. |
-| `first-video-lib.php`, `first-video.php`, `first-video.js` | First eligible public video recommendation workflow. |
-| `admin.php` | Administrative functions and private database access. |
-| `contact-verification.php` | Contact verification functionality. |
-| `LICENSE` | Attribution and original-repository link requirements. |
+Verify artifact provenance, signatures, supported devices and reproducible builds before installation or distribution.
 
-The deployed tookys.com system may include additional messaging, group, PRIVACY, remote catalog ingestion and wallet integration modules beyond this snapshot. The snapshot publishes federation, catalog and monetization components, but is not a complete runnable distribution: `index.html` references absent `app.js`, `style.css`, `manifest.webmanifest`, `account-tools.js` and `registration-guard.js`; `synk-api.php` requires absent `registration-guard.php`. The published HTML does not load the SMIPC JS/CSS. Publish the missing files, connect compatible modules and test a clean installation before claiming that cloning this repository produces an operational node.
+## Self-hosting and developer setup
 
-### Developer setup
+The repository now contains the main application files and the SMIPC UI/backend. It is substantially more complete than the earlier partial snapshot. A clean-install and integration test is still required; do not blindly copy a production database.
 
 ```bash
 git clone https://github.com/Diego-lincoln/tookys.git
 cd tookys
 ```
 
-This is **not** a one-command production deployment. Review hosting requirements, PHP version/extensions, database configuration, file permissions, TLS certificates and server settings before starting a node. Protect administrative routes, rotate credentials, validate uploads, enforce strict media-content and MIME limits, and keep private keys and databases outside public web access.
+Requirements visible in the source:
 
-A secure public-node deployment should also address: cross-origin restrictions, signed catalog announcements, SSRF prevention, allowed media hosts, rate limiting, moderation reporting, takedown and erasure requests, consent for replication, age assurance and payment compliance, CSRF, security headers, audit logs and abuse-response procedures.
+- PHP 8.1 or newer, PDO SQLite, OpenSSL and Fileinfo; ensure image/file utilities required by enabled modules are available.
+- A web server with HTTPS and a modern browser supporting Web Crypto, WebRTC, IndexedDB and service workers.
+- A writable, private data directory outside the document root. Configure `SYNK_DATA_DIR` where necessary; never expose its database, vault, setup credentials, document storage or quarantine through public URLs.
+- A controlled, writable `pub/` media directory for authorized public uploads, with executable-script uploads prohibited.
+- PHP upload and request limits appropriate to the desired media sizes. The first-video workflow may require media-conversion tooling for some formats; local metadata screening itself does not require FFprobe.
 
-## Roadmap and areas requiring independent validation
+Deploy on a staging domain first. Complete initial administrator setup securely, test all role permissions, protect payment configurations, configure allowed remote catalog origins, verify browser cache upgrades and review HTTPS, CORS, upload constraints and backup/restore.
 
-The project's direction includes portable identities, authenticated cross-node communication, opt-in discovery, optional replication and creator-controlled publishing. Priority evidence and engineering work include:
+Some features, including official-site safety and payment APIs, are scoped specifically to tookys.com. Independent installations should review host-specific conditions rather than assume identical functionality everywhere.
 
-1. Publish a versioned OSNP protocol specification and interoperability tests.
-2. Document the published `tookys-catalog.php` protocol, remote server enrollment, official catalog ingestion and approval workflow; test cross-domain interoperability.
-3. Test catalog availability, fallback behavior, offline viewing and media-cache expiry under real-world conditions.
-4. Perform an independent cryptographic review of identities, message confidentiality and key export/import.
-5. Verify and document actual end-user age assurance and PRIVACY payment controls.
-6. Align the monetization threshold across policy, UI and code; document eligible revenue, view verification, human reconciliation and dispute handling. Exclude all simulated or unverified traffic from payouts.
-7. Test lawful takedowns and removal propagation across P2P copies and federated servers.
-8. Document token issuance and any actual utility, without unverifiable performance claims.
-9. Complete the public installation package, wire in the SMIPC interface and add reproducible installation and integration tests.
+## Development priorities and responsible disclosure
 
-## Contribution and governance
+1. Complete the safety backend/schema, birthdate registration and administrator-review wiring; test clean installations and safe handling of flagged media.
+2. Publish a versioned OSNP specification, interoperability tests and documented catalog enrollment/removal.
+3. Add repeatable tests for offline media availability, encrypted relay and messaging, identity portability, and cross-node deletion.
+4. Introduce production security, access-control, privacy and age-assurance tests, including independent cryptographic review.
+5. Separate demonstration engagement from payout-eligible recorded data; reconcile monetization thresholds and document the verified-view and settlement workflow.
+6. Isolate deployment-specific public payment configuration, review mobile artifacts, and publish tagged reproducible releases.
 
-Creators, developers, researchers, hosting operators and security reviewers are welcome. Open an issue with a reproducible report, propose an enhancement or submit a pull request. Use responsible disclosure for sensitive security vulnerabilities rather than publishing exploit details or private information.
-
-TOOKYS supports freedom of expression, lawful creative work and AI-assisted production, while preserving the right to moderate unlawful or dangerous material in its official index. Independent nodes operate under their own local policies and the relevant laws.
+Report sensitive vulnerabilities privately to **atm@tookys.com**. Use GitHub issues for non-sensitive reproducible bugs, roadmap proposals and contributions. Never attach user records, tokens, credentials or private identity exports to issues.
 
 ## License and attribution
 
-The repository includes the **TOOKYS Open Social Network License (TOSNL) v1.0**, a **custom source-available license** requiring credit to **Diego Lincoln** and a visible, clickable link to the [original TOOKYS GitHub repository](https://github.com/Diego-lincoln/tookys) on applications and services using the software. It permits use and modification under its conditions. This custom license is **not** an OSI-approved open-source license; refer to [LICENSE](LICENSE) for binding terms. Public source-code availability alone does not erase these obligations.
+TOOKYS is publicly available under the custom [TOOKYS Open Social Network License (TOSNL)](LICENSE). It permits personal and commercial use, modification, independent hosting and redistribution, subject to its conditions.
 
-**Original creator:** Diego Lincoln  
-**Development collaboration:** CELI AI  
-**Official website:** https://tookys.com/  
-**Original repository:** https://github.com/Diego-lincoln/tookys
+A public deployment using TOOKYS must visibly credit Diego Lincoln and display a functional, clickable link to the original repository in the user interface:
+
+> Based on the TOOKYS Open Social Network Protocol, originally created by Diego Lincoln.
+
+**Original source:** https://github.com/Diego-lincoln/tookys
+
+The custom license is not represented as an OSI-approved open-source license. The binding terms are in LICENSE. Third-party components and user-created content may have separate rights.
 
 ## Support independent social networking
 
-Help develop an alternative to centralized social platforms, expand independent public-media infrastructure, improve documentation and strengthen privacy and creator control. Donations are voluntary and do not buy preferential feed ranking.
+Voluntary contributions support independent networking, documentation, interoperability and security work. Donations do not buy preferential feed placement.
 
-**USDT (Ethereum ERC-20 or supported BNB-compatible network — verify the network before sending):**
+- USDT (Ethereum ERC-20 or supported BNB-compatible network): `0x0e79B11e461EC4c8DEd3De43f58bb9b74561F185`
+- USDT (Solana): `2fDx7JriMnzHP48wGsy6SqwnShgRqbCxpGVk8gk5i2ch`
+- Bitcoin (BTC): `1DiegoU6ETJXK9hNWVTeuK4Y8fkksPnEnK`
 
-```text
-0x0e79B11e461EC4c8DEd3De43f58bb9b74561F185
-```
-
-**USDT (Solana — confirm supported token/network):**
-
-```text
-2fDx7JriMnzHP48wGsy6SqwnShgRqbCxpGVk8gk5i2ch
-```
-
-**Bitcoin (BTC):**
-
-```text
-1DiegoU6ETJXK9hNWVTeuK4Y8fkksPnEnK
-```
-
-**Important:** Wallet addresses above were provided by the project. Verify that each belongs to the intended recipient before sending funds. Blockchain transactions are generally irreversible.
+These wallet addresses are supplied by the project. Confirm the recipient and network before sending; blockchain transfers are generally irreversible.
 
 ---
 
-**TOOKYS — Your network. Your content. Your freedom.**  
-*One creator. One independent node. An open world of connected communities.*
+**TOOKYS — Your network. Your content. Your freedom.**
+
+One creator. One independent node. An open world of connected communities.
