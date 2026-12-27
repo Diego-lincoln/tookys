@@ -1,0 +1,41 @@
+/* Scoped to the monetization additions. */
+.sidebar .logo .protocol-tag[data-smipc-topic]{--tag-rgb:255,197,98;font-family:inherit;cursor:pointer;width:100%;appearance:none;min-height:29px;animation-delay:-2s}
+.sidebar .logo .protocol-tag[data-smipc-topic]:hover{filter:brightness(1.2)}
+.sidebar .logo .protocol-tag[data-smipc-topic]:focus-visible{outline:2px solid #ffc562;outline-offset:2px}
+#pubCatalog>h2{margin-bottom:24px}
+#pubCatalog>h2>.smipc-feed-subtitle{display:block;font-size:50%;line-height:1.4;font-weight:600;color:var(--muted,#a3abba);margin-top:8px}
+.smipc-mark{--smipc-color:#8793a1;display:inline-grid;place-items:center;width:1.17em;height:1.17em;min-width:12px;min-height:12px;max-width:23px;max-height:23px;margin-left:.25em;vertical-align:-.16em;background:var(--smipc-color);color:#17212a;font-weight:900;font-size:.95em;line-height:1;flex:none;opacity:.38;clip-path:polygon(50% 0%,63% 11%,80% 10%,86% 27%,100% 38%,94% 54%,100% 70%,83% 77%,79% 94%,62% 93%,50% 100%,37% 92%,20% 94%,15% 77%,0 70%,6% 54%,0 38%,14% 27%,20% 10%,37% 11%)}
+.smipc-mark.is-monetized{--smipc-color:#ffc75c;opacity:1;color:#292012}
+#smipcDialog{--tk-topic-rgb:255,197,98;width:min(550px,calc(100% - 28px));max-height:calc(100dvh - 32px);color:var(--text,#f4f6fa);background:var(--panel,#141b26);border:1px solid #35414f;border-radius:20px;padding:0;box-shadow:0 22px 80px #0008;overflow:auto}
+#smipcDialog::backdrop{background:#070b12bc;backdrop-filter:blur(5px)}
+#smipcDialog .tk-topic-mark{font-size:27px;font-weight:900}
+#smipcDialog .smipc-cpm,#smipcDialog .smipc-progress{border:1px solid #514838;background:#201f1d;border-radius:12px;padding:15px;margin:16px 0}
+#smipcDialog .smipc-cpm small,#smipcDialog .smipc-progress small{display:block;color:var(--muted,#a3abba);font-size:12px}
+#smipcDialog .smipc-cpm b{display:block;color:#ffc75c;font-size:clamp(20px,5vw,28px);margin:4px 0 6px}
+#smipcDialog .smipc-progress{background:#171e27;border-color:#364251}
+#smipcDialog .smipc-progress h3,#smipcDialog .smipc-section-title{margin:0 0 9px;font-size:15px}
+#smipcDialog .smipc-progress-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;margin:12px 0}
+#smipcDialog .smipc-progress-row b{display:block;margin:5px 0;font-variant-numeric:tabular-nums}
+#smipcDialog progress{width:100%;height:8px;accent-color:#ffc75c}
+#smipcDialog .smipc-active{color:#ffc75c}
+
+/* The two marks are one non-wrapping inline unit, not two separate line boxes. */
+.smipc-badge-pair{display:inline-flex;align-items:center;justify-content:flex-start;gap:.25em;flex-wrap:nowrap;white-space:nowrap;vertical-align:-.16em;line-height:1;margin-left:.32em;flex:none}
+.smipc-badge-pair>.tk-verified-mark,.smipc-badge-pair>.smipc-mark{display:inline-grid;place-items:center;flex:0 0 auto;box-sizing:border-box;width:1.17em;height:1.17em;font-size:inherit;line-height:1;margin:0;vertical-align:middle}
+#myHandle .smipc-badge-pair{font-size:11px}
+#smipcSettings label{display:block;margin:10px 0 6px;font-weight:700;font-size:14px}
+#smipcSettings .smipc-paypal-row{display:flex;align-items:center;flex-wrap:wrap;gap:9px}
+#smipcSettings .smipc-paypal-row input{flex:1 1 210px;min-width:0}
+#smipcSettings .smipc-paypal-row button{flex:0 0 auto}
+#smipcSettings .smipc-finance-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:18px 0}
+#smipcSettings .smipc-finance-grid>div{border:1px solid #34404b;border-radius:10px;padding:12px;background:#141b24;min-width:0}
+#smipcSettings .smipc-finance-grid small,#smipcSettings .smipc-finance-history small{display:block;color:var(--muted,#a3abba);font-size:12px;line-height:1.5}
+#smipcSettings .smipc-finance-grid strong{display:block;margin-top:5px;color:#ffc75c;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+#smipcSettings .smipc-finance-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:12px 0}
+#smipcSettings .smipc-finance-heading h3{margin:0}
+#smipcSettings .smipc-finance-history article{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;padding:11px 0;border-bottom:1px solid var(--line,#303845)}
+#smipcSettings .smipc-finance-history article>div{min-width:0}
+#smipcSettings .smipc-finance-history code{display:block;overflow-wrap:anywhere;font-size:12px}
+#smipcSettings .smipc-finance-message{color:#b7f86b}
+#smipcSettings .smipc-finance-error{color:#ff8e91}
+@media(max-width:430px){#smipcSettings .smipc-paypal-row button{width:100%}#smipcSettings .smipc-finance-grid>div{padding:10px}}
