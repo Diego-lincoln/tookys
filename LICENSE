@@ -1,115 +1,159 @@
-# TOOKYS Open Social Network License (TOSNL)
+TOOKYS OPEN SOCIAL NETWORK LICENSE (TOSNL)
+Version 1.1 — December 2026
 
-Version 1.0 — December 2026
+Copyright (c) 2026 Diego Lincoln. All rights reserved.
 
-Copyright © 2026 Diego Lincoln. All rights reserved.
+1. Scope and Grant of Rights
 
-## 1. Permission and Grant of Rights
+Permission is hereby granted, free of charge, to any person or organization
+obtaining a copy of the TOOKYS software and associated documentation to use,
+copy, study, modify, adapt, improve, integrate, publish and redistribute the
+Software, in source or executable form, for personal, educational, research
+or commercial purposes, subject to the conditions of this License.
 
-Permission is hereby granted, free of charge, to any person or organization obtaining a copy of this software and its associated documentation (the “Software”) to:
+"Software" means the TOOKYS code and documentation made available under this
+License, including original portions incorporated into modified or derivative
+implementations. Third-party components remain governed by their respective
+licenses. This License does not grant rights in user content, personal data
+or other material not owned or lawfully licensed by the copyright holder.
 
-- Use the Software for personal, educational, research, or commercial purposes.
-- Copy, modify, adapt, and improve the Software.
-- Create independent social networks, applications, and decentralized nodes.
-- Distribute original or modified versions of the Software.
-- Integrate the Software into other projects, products, and services.
-- Monetize platforms and services developed using the Software.
+2. Mandatory Attribution
 
-These permissions are subject to compliance with the mandatory conditions established in this License.
+Every person or organization distributing the Software or deploying an
+application or service incorporating it must preserve the original copyright
+notice and visibly credit Diego Lincoln as the original creator.
 
-## 2. Mandatory Attribution
+Public-facing deployments must display the following attribution:
 
-All individuals, developers, companies, organizations, and entities using, modifying, or distributing the Software must provide clear and visible attribution to Diego Lincoln as the original creator of the TOOKYS project.
+  Based on the TOOKYS Open Social Network Protocol,
+  originally created by Diego Lincoln.
 
-The following attribution must be displayed:
+The attribution must be legible, reasonably accessible to users, and must
+not be removed, concealed, or presented in a misleading manner.
 
-“Based on the TOOKYS Open Social Network Protocol, originally created by Diego Lincoln.”
+3. Mandatory Original Repository Link
 
-This attribution must not be removed, concealed, or presented in a misleading manner.
+Every public-facing social network, application, website or service using
+the Software, including modified, rebranded, hosted and mobile versions,
+must display a visible, functional and clickable link to:
 
-## 3. Mandatory Original Repository Link
+  https://github.com/Diego-lincoln/tookys
 
-Every social network, application, platform, website, or service incorporating the Software, whether in its original or modified form, must permanently display a visible, functional, and clickable link to the original TOOKYS GitHub repository:
+The link must be available to end users throughout the period of operation,
+in a clearly accessible location such as the main interface, footer, Credits
+or About section. It may appear alongside other attribution notices, but
+must identify the original TOOKYS source repository.
 
-https://github.com/Diego-lincoln/tookys
+Attribution and a repository link available only in the source code or
+technical documentation do not satisfy the public-facing requirement.
 
-The link must be accessible to end users through a clearly visible location, such as the platform footer, main interface, or About section.
+For command-line or API-only implementations without a user-facing
+interface, preserve the attribution and original repository URL in the
+distributed documentation or accessible service documentation. For private
+development without external users, preserving these notices in the project
+documentation and redistributed copies is sufficient until a public-facing
+deployment is made.
 
-Providing attribution exclusively within the source code or technical documentation does not satisfy this requirement.
+4. Modification, Redistribution and Derivative Works
 
-## 4. Modifications and Derivative Works
+You may create independent networks, modify and rebrand the Software and
+distribute original or modified versions. Every redistributed copy or
+substantial portion of the Software must include:
 
-Developers are permitted to modify, extend, customize, and rebrand the Software.
+  a. The original copyright notice;
+  b. A complete and unmodified copy of this License;
+  c. The attribution and original repository URL; and
+  d. A clear notice identifying modifications, where applicable, so that
+     modified implementations are not misrepresented as official releases.
 
-However, all derivative works must preserve:
+You may apply separate terms to your own independent additions, provided
+those terms do not remove or override the required notices or conditions
+applicable to the TOOKYS portions of the Software.
 
-- The original copyright notice.
-- The mandatory attribution to Diego Lincoln.
-- The mandatory link to the original GitHub repository.
-- A complete copy of this License covering the original Software and its derivatives.
+No additional license fee, royalty or requirement to publish your own
+source code is imposed by this License. The rights of third-party owners
+and the terms of their applicable licenses remain unaffected.
 
-No individual or organization may falsely claim original authorship of the TOOKYS Software or its underlying protocol.
+5. Commercial Use and Independent Operation
 
-## 5. Commercial Use
+Commercial use, lawful monetization and independent operation are
+expressly permitted. You may operate your own servers, domains, nodes,
+applications and services, and generate revenue through advertising,
+subscriptions, donations or other lawful business models, without paying
+license fees or royalties to the original creator.
 
-Commercial use of the Software is expressly permitted.
+Permission to use the Software does not guarantee access to the official
+TOOKYS network, catalog, infrastructure, payment services or trademarks.
+Such services may have their own availability, interoperability, safety,
+and contractual requirements.
 
-Users may generate revenue through subscriptions, advertising, donations, premium services, digital products, or other lawful monetization models without paying royalties or licensing fees to the original creator.
+The attribution and original repository-link obligations apply equally
+to commercial and noncommercial public deployments.
 
-All mandatory attribution and repository-link requirements remain applicable to commercial implementations.
+6. Artificial Intelligence and Automation
 
-## 6. Decentralization and Independence
+AI-assisted development, modification, integration and lawful automation
+are permitted. Use of AI does not remove the attribution, notice or
+repository-link obligations when the Software is distributed or deployed.
 
-The TOOKYS project promotes decentralized communication, technological independence, innovation, interoperability, and freedom of expression.
+7. Branding, Trademarks and No Endorsement
 
-Independent developers and organizations may operate their own networks, servers, applications, and nodes without requiring authorization from the original creator, provided that they comply with this License.
+This License does not transfer ownership of the TOOKYS name, logos,
+trademarks or official branding, and does not grant a general trademark
+license. Reasonable identification of the Software and required attribution
+are permitted.
 
-## 7. Artificial Intelligence
+Independent implementations must not falsely claim to be official TOOKYS
+services, misrepresent original authorship, or imply endorsement by
+Diego Lincoln or contributors without authorization.
 
-The use of artificial intelligence to develop, improve, operate, automate, or integrate the Software is expressly permitted.
+8. Independent Operator Responsibility
 
-Artificial intelligence systems, automated agents, and AI-assisted development tools are subject to the same attribution and licensing requirements when distributing or deploying the Software.
+Each operator is responsible for its own service, infrastructure, content
+policies, data protection, security, moderation, user safety and compliance
+with applicable laws and third-party obligations.
 
-## 8. Trademarks and Branding
+The Software license does not grant permission to access, publish or
+redistribute another person's media, identity data, private messages,
+documents, cryptocurrency keys, or any other protected material.
 
-This License does not automatically grant ownership of the TOOKYS name, logo, trademarks, or official brand identity.
+9. Termination
 
-Independent implementations must not falsely represent themselves as official TOOKYS services or imply endorsement by Diego Lincoln without prior authorization.
+Failure to comply with the mandatory conditions of this License terminates
+the rights granted to the non-compliant party. Continued use or
+redistribution after termination requires restoration of compliance and
+reinstatement by the copyright holder. Termination does not affect
+compliant third-party recipients' rights in copies validly received under
+the License.
 
-## 9. Redistribution
+10. Disclaimer of Warranty
 
-Any redistribution of the Software, whether modified or unmodified, must include this License and the original copyright notice.
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE, SECURITY, AVAILABILITY, ACCURACY AND
+NON-INFRINGEMENT. NO GUARANTEE IS MADE OF NETWORK UPTIME, CONFIDENTIALITY,
+TOKEN VALUE, REVENUE, PAYMENT, CONTENT AVAILABILITY OR FITNESS FOR A
+PARTICULAR DEPLOYMENT.
 
-No additional terms may remove or override the mandatory attribution and original repository-link requirements established herein.
+11. Limitation of Liability
 
-## 10. Termination
+TO THE MAXIMUM EXTENT PERMITTED BY APPLICABLE LAW, IN NO EVENT SHALL DIEGO
+LINCOLN, THE TOOKYS PROJECT, CONTRIBUTORS OR COPYRIGHT HOLDERS BE LIABLE
+FOR ANY CLAIM, DAMAGES, LOSSES OR OTHER LIABILITY ARISING FROM OR IN
+CONNECTION WITH THE SOFTWARE, ITS USE, MODIFICATION, DISTRIBUTION OR
+OPERATION, WHETHER IN CONTRACT, TORT OR OTHERWISE.
 
-Any failure to comply with the mandatory conditions of this License automatically terminates the rights granted to the non-compliant party.
+Nothing in this License excludes or limits liability where exclusion or
+limitation is prohibited by applicable law.
 
-Continued use, modification, distribution, or commercial operation following termination requires restoration of compliance and reinstatement of licensing rights by the copyright holder.
+12. License Version
 
-## 11. Disclaimer of Warranty
+This version applies to copies expressly distributed under this version.
+It does not purport to revoke rights validly granted under an earlier
+license version.
 
-THE SOFTWARE IS PROVIDED “AS IS,” WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, SECURITY, AVAILABILITY, AND NON-INFRINGEMENT.
+Official project: https://tookys.com/
+Original repository: https://github.com/Diego-lincoln/tookys
+Original creator: Diego Lincoln
 
-## 12. Limitation of Liability
-
-IN NO EVENT SHALL DIEGO LINCOLN, THE TOOKYS PROJECT, ITS CONTRIBUTORS, OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES, LOSSES, OR OTHER LIABILITY ARISING FROM THE USE, MODIFICATION, DISTRIBUTION, OR OPERATION OF THE SOFTWARE.
-
-Each independent operator is solely responsible for its platform, content, users, legal obligations, security, and compliance with applicable laws.
-
----
-
-**TOOKYS — Open Social Network Protocol**
-
-Original Creator: Diego Lincoln
-
-Official Website:
-https://tookys.com
-
-Original GitHub Repository:
-https://github.com/Diego-lincoln/tookys
-
-**Freedom to use. Freedom to innovate. Responsibility to credit.**
-
-Copyright © 2026 Diego Lincoln.
+Freedom to use. Freedom to innovate. Responsibility to credit.
