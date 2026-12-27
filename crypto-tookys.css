@@ -1,0 +1,53 @@
+/* Only the added Crypto Tookys view is styled. */
+#tookysCrypto{max-width:940px;display:grid;gap:16px}
+#tookysCrypto .card{padding:clamp(16px,3vw,25px);min-width:0}
+#tookysCrypto h2{margin:0 0 14px;font-size:20px}
+#tookysCrypto label{display:block;font-weight:700;font-size:14px;margin:14px 0 7px}
+#tookysCrypto input:not([type=checkbox]),#tookysCrypto select{width:100%;min-width:0;box-sizing:border-box}
+#tookysCrypto .tc-market{background:linear-gradient(135deg,#1b3028,#141b25 62%);border-color:#39534a}
+#tookysCrypto .tc-market-main{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
+#tookysCrypto .tc-kicker,#tookysCrypto .tc-summary span{color:var(--muted,#a8b2c1);font-size:13px}
+#tookysCrypto .tc-price{font-size:clamp(38px,7vw,58px);font-weight:850;font-variant-numeric:tabular-nums;letter-spacing:-2px;line-height:1.2;color:#b7f86b}
+#tookysCrypto .tc-price span{font-size:19px;letter-spacing:0}
+#tookysCrypto .tc-solana{padding:7px 10px;border:1px solid #445d53;border-radius:999px;font-size:12px;color:#d1ead8}
+#tookysCrypto .tc-links{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;margin-top:12px}
+#tookysCrypto .tc-links a,#tookysCrypto .tc-entry a{color:#b7f86b;overflow-wrap:anywhere;text-decoration:underline}
+#tookysCrypto .tc-availability,#tookysCrypto .tc-notice{padding:12px 14px;border:1px solid #725b3b;background:#30291e;color:#ffdeb0;border-radius:10px;margin:12px 0;line-height:1.45}
+#tookysCrypto .tc-availability.tc-open,#tookysCrypto .tc-notice:not(.tc-error){border-color:#49664b;background:#23382a;color:#d0f3cb}
+#tookysCrypto .tc-error{border-color:#77464a;background:#392428;color:#ffc0c8}
+#tookysCrypto .tc-fields{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+#tookysCrypto .tc-summary{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:12px;align-items:center;border:1px solid #3b4a46;border-radius:12px;margin:18px 0;padding:18px;background:#101a19}
+#tookysCrypto .tc-summary div{min-width:0}
+#tookysCrypto .tc-summary strong{display:block;font-size:clamp(16px,2.6vw,23px);margin-top:5px;overflow-wrap:anywhere;font-variant-numeric:tabular-nums;color:#b7f86b}
+#tookysCrypto .tc-address{border:1px solid #394655;border-radius:12px;padding:14px;display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+#tookysCrypto .tc-address label{flex:0 0 100%;margin:0}
+#tookysCrypto code{display:block;overflow-wrap:anywhere;font-size:12px;line-height:1.5}
+#tookysCrypto .tc-address code{flex:1 1 260px;min-width:0;color:#cbd6e4}
+#tookysCrypto .tc-confirm{display:flex;align-items:flex-start;gap:9px;font-weight:400;line-height:1.5;margin:16px 0}
+#tookysCrypto .tc-confirm input{width:18px;height:18px;flex:0 0 18px;margin:3px 0 0}
+#tookysCrypto .tc-security{font-size:13px;margin:10px 0;line-height:1.55}
+#tookysCrypto #tcSubmit{width:100%;justify-content:center}
+#tookysCrypto button:disabled{opacity:.45;cursor:not-allowed}
+#tookysCrypto .tc-history-head,#tookysCrypto .tc-entry-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+#tookysCrypto .tc-history-head h2{margin:0}
+#tookysCrypto .tc-entry{display:grid;gap:8px;border:1px solid #313f4c;border-radius:12px;padding:15px;margin:14px 0;background:#101721}
+#tookysCrypto .tc-entry-grid{display:grid;grid-template-columns:1fr 1fr 1.4fr;gap:10px}
+#tookysCrypto .tc-entry-grid small{display:block;color:#a7b4c2}
+#tookysCrypto .tc-entry-grid b{font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+#tookysCrypto .tc-state{font-size:12px;padding:5px 9px;border-radius:999px;border:1px solid #735c3c;color:#ffdb98}
+#tookysCrypto .tc-completed,#tookysCrypto .tc-verified,#tookysCrypto .tc-refunded{border-color:#4d7251;color:#bdedb9}
+#tookysCrypto .tc-processing{border-color:#466b96;color:#b3d7ff}
+#tookysCrypto [hidden]{display:none!important}
+@media(max-width:560px){#tookysCrypto .tc-fields{grid-template-columns:1fr;gap:0}#tookysCrypto .tc-entry-grid{grid-template-columns:1fr 1fr}#tookysCrypto .tc-entry-grid>div:last-child{grid-column:1/-1}#tookysCrypto .tc-summary{padding:12px;gap:6px}}
+/* PIX payment option: scoped to the existing Crypto Tookys window. */
+#tookysCrypto .tc-pix-panel{border:1px solid #3a5147;border-radius:12px;background:#101a19;padding:16px}
+#tookysCrypto .tc-pix-grid{display:grid;grid-template-columns:minmax(135px,240px) minmax(0,1fr);gap:18px;align-items:center}
+#tookysCrypto .tc-pix-qr{padding:10px;background:white;border-radius:10px;width:100%;max-width:240px;justify-self:center}
+#tookysCrypto .tc-pix-qr img{display:block;width:100%;height:auto;aspect-ratio:1;image-rendering:pixelated}
+#tookysCrypto .tc-pix-details{min-width:0;display:grid;gap:7px;align-items:start}
+#tookysCrypto .tc-pix-details label{margin:0;font-size:13px;color:var(--muted,#a8b2c1)}
+#tookysCrypto .tc-pix-details button{justify-self:start;margin-bottom:6px}
+#tookysCrypto .tc-pix-exact{font-size:clamp(20px,3.5vw,30px);color:#b7f86b;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+#tookysCrypto .tc-pix-warning{border:1px solid #8b603c;border-radius:10px;background:#31251c;padding:13px;margin-top:14px;color:#ffdfac;line-height:1.5}
+#tookysCrypto .tc-pix-warning p{font-size:13px;color:#ded0bc;margin:9px 0 0}
+@media(max-width:560px){#tookysCrypto .tc-pix-grid{grid-template-columns:1fr}#tookysCrypto .tc-pix-details{width:100%}}

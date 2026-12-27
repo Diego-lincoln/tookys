@@ -10,6 +10,8 @@ header('Content-Type: application/json; charset=utf-8');
 header('Cache-Control: no-store, private');
 header('X-Content-Type-Options: nosniff');
 header('Referrer-Policy: no-referrer');
+define('TOOKYS_VAULT_CONTEXT',true);
+require_once __DIR__.'/private-store.php';
 define('TOOKYS_VERIFY_CONTEXT',true);
 require_once __DIR__.'/contact-verification.php';
 define('TOOKYS_REGISTRATION_CONTEXT',true);
@@ -65,8 +67,9 @@ function database(): PDO {
  if(!is_dir($path)&&!@mkdir($path,0700,true))fail('Não foi possível criar os dados privados. Configure SYNK_DATA_DIR para uma pasta gravável fora de public_html.',503);
  $real=realpath($path);if(!$real||($doc&&($real===$doc||str_starts_with($real,$doc.DIRECTORY_SEPARATOR))))fail('Por segurança, a pasta de dados precisa estar fora da raiz pública.',503);
  $GLOBALS['synk_private_data_dir']=$real;
- $db=new PDO('sqlite:'.$real.'/synk.sqlite',null,null,[PDO::ATTR_ERRMODE=>PDO::ERRMODE_EXCEPTION,PDO::ATTR_DEFAULT_FETCH_MODE=>PDO::FETCH_ASSOC,PDO::ATTR_TIMEOUT=>5]);
- @chmod($real.'/synk.sqlite',0600);
+ $vault=tk_vault($real);$GLOBALS['tookys_vault']=$vault;
+ $db=new PDO('sqlite:'.$vault['database'],null,null,[PDO::ATTR_ERRMODE=>PDO::ERRMODE_EXCEPTION,PDO::ATTR_DEFAULT_FETCH_MODE=>PDO::FETCH_ASSOC,PDO::ATTR_TIMEOUT=>5]);
+ @chmod($vault['database'],0600);
  $db->exec('PRAGMA journal_mode=WAL; PRAGMA busy_timeout=5000; CREATE TABLE IF NOT EXISTS profiles(id TEXT PRIMARY KEY,handle TEXT NOT NULL,name TEXT NOT NULL,seq INTEGER NOT NULL,card TEXT NOT NULL,last_seen INTEGER NOT NULL DEFAULT 0); CREATE INDEX IF NOT EXISTS profile_handle ON profiles(handle); CREATE TABLE IF NOT EXISTS challenges(nonce TEXT PRIMARY KEY,id TEXT NOT NULL,expires INTEGER NOT NULL); CREATE TABLE IF NOT EXISTS sessions(id TEXT PRIMARY KEY,token_hash TEXT UNIQUE NOT NULL,expires INTEGER NOT NULL); CREATE TABLE IF NOT EXISTS mailbox(mid INTEGER PRIMARY KEY AUTOINCREMENT,msg_id TEXT NOT NULL,src TEXT NOT NULL,dst TEXT NOT NULL,kind TEXT NOT NULL,payload TEXT NOT NULL,sz INTEGER NOT NULL,expires INTEGER NOT NULL,UNIQUE(src,msg_id)); CREATE INDEX IF NOT EXISTS mailbox_dst ON mailbox(dst,mid); CREATE INDEX IF NOT EXISTS mailbox_exp ON mailbox(expires); CREATE TABLE IF NOT EXISTS rate(k TEXT PRIMARY KEY,n INTEGER NOT NULL,expires INTEGER NOT NULL); CREATE TABLE IF NOT EXISTS contact_index(id TEXT PRIMARY KEY,email_key TEXT NOT NULL,phone_key TEXT NOT NULL); CREATE INDEX IF NOT EXISTS contact_email ON contact_index(email_key); CREATE INDEX IF NOT EXISTS contact_phone ON contact_index(phone_key); CREATE TABLE IF NOT EXISTS synk_meta(k TEXT PRIMARY KEY,v TEXT NOT NULL);');
  // Keep only the revoked public identity identifier, with no profile or contact data.
  $db->exec("CREATE TABLE IF NOT EXISTS deleted_identities(id TEXT PRIMARY KEY);
@@ -133,7 +136,7 @@ function validate_legacy_retention(mixed $r): array {
  return $r;
 }
 function migrate_retention(PDO $db,string $dir): void {
- $path=$dir.'/_reter.txt';$lockPath=$dir.'/_reter.lock';
+ $path=$GLOBALS['tookys_vault']['legacy'];$lockPath=$GLOBALS['tookys_vault']['retention_lock'];
  $done=run($db,"SELECT v FROM synk_meta WHERE k='retention_sqlite_v1'")->fetchColumn();
  if($done!==false&&!file_exists($path)&&!is_link($path))return;
  if(is_link($path)||is_link($lockPath))throw new RuntimeException('legacy symbolic link');
@@ -288,7 +291,10 @@ try{
    if($enroll){
     if(!registration_ready($db)){$db->exec('ROLLBACK');fail('Cadastro temporariamente indisponível. Tente novamente.',503);}
     $email=email_normal($req['email']??null);$phone=phone_normal($req['phone']??null);
-    if(($req['consent']??null)!==true||$email===null||$phone===null||!is_bool($req['contactSearch']??null)){$db->exec('ROLLBACK');fail('Atualize o aplicativo e informe e-mail e telefone válidos no cadastro.',400);}
+    if(($req['consent']??null)!==true){$db->exec('ROLLBACK');fail('Confirme a autorização de registro dos dados.',400);}
+    if($email===null){$db->exec('ROLLBACK');fail('Informe um e-mail válido, como nome@exemplo.com.',400);}
+    if($phone===null){$db->exec('ROLLBACK');fail('Informe um telefone válido com 10 a 15 dígitos, incluindo o DDD e, se necessário, o código do país. Exemplo: +55 (31) 99999-9999.',400);}
+    if(!is_bool($req['contactSearch']??null)){$db->exec('ROLLBACK');fail('Não foi possível validar a preferência de busca por contato. Atualize o aplicativo.',400);}
     $handle=$card['payload']['handle'];
     if($old){
      $stored=json_decode($old['card'],true);
@@ -322,6 +328,23 @@ try{
   $rows=run($db,"SELECT card,last_seen FROM profiles WHERE id NOT IN (SELECT id FROM moderated_profiles) AND (id=? OR handle LIKE ? ESCAPE '\\' OR name LIKE ? ESCAPE '\\') ORDER BY last_seen DESC LIMIT 25",[$term,$like,$like])->fetchAll();
   $out=[];foreach($rows as $row)$out[]=['card'=>json_decode($row['card'],true),'online'=>(int)$row['last_seen']>$now-ONLINE_SECONDS];
   reply(['ok'=>true,'profiles'=>$out]);
+ }
+ // Public badge status: exact public IDs only. Do not reveal contact values or OTP status details.
+ if($action==='public-verification'){
+  rate($db,'public-verification:'.$ip,90,$now);
+  if(!retention_ready())fail('Verificação temporariamente indisponível.',503);
+  $ids=$req['ids']??null;
+  if(!is_array($ids)||!array_is_list($ids)||count($ids)<1||count($ids)>60)fail('Lista de perfis inválida.');
+  foreach($ids as $candidate)if(!idok($candidate))fail('Identidade inválida.');
+  $ids=array_values(array_unique($ids));
+  $result=array_fill_keys($ids,false);
+  $marks=implode(',',array_fill(0,count($ids),'?'));
+  $rows=run($db,"SELECT v.id FROM contact_verifications v JOIN profiles p ON p.id=v.id JOIN retained_contacts c ON c.id=v.id WHERE v.id IN ($marks) AND v.verified_at IS NOT NULL AND v.id NOT IN (SELECT id FROM moderated_profiles) AND v.id NOT IN (SELECT id FROM deleted_identities) GROUP BY v.id HAVING COUNT(DISTINCT v.channel)=2",$ids)->fetchAll(PDO::FETCH_COLUMN);
+  foreach($rows as $candidate){
+   $v=verification_status($db,$candidate,$now);
+   $result[$candidate]=($v['email']['state']??null)==='verified'&&($v['phone']['state']??null)==='verified';
+  }
+  reply(['ok'=>true,'verified'=>$result]);
  }
  $id=authorize($db,$now);rate($db,'session:'.$id,450,$now);
  if(in_array($action,['verification-status','verification-request','verification-confirm'],true))verification_api($db,$req,$id,$ip,$now,$action);

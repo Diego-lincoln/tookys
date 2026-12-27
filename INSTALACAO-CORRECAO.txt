@@ -1,0 +1,27 @@
+TOOKYS — CORREÇÃO DA VERIFICAÇÃO LOCAL DE METADADOS
+
+Esta atualização incremental pressupõe que TOOKYS-SEGURANCA-VERIFICACAO
+já esteja instalado. Faça backup dos arquivos e do banco de dados.
+Extraia e substitua os arquivos na raiz da TOOKYS; inclua o novo
+safety-metadata.js. Não substitua o banco de dados nem apague police.
+Limpe o cache do site e atualize/reabra o navegador ou PWA.
+
+A triagem roda no navegador, sem FFprobe, serviços externos ou envio
+prévio do vídeo. Examina campos textuais de MP4/MOV, WebM e Ogg,
+nome, título e descrição; somente havendo correspondência o vídeo
+é enviado à quarentena privada com a ocorrência associada à conta.
+Sem metadados legíveis e sem indício textual, a publicação segue.
+Permanece o envio normal da primeira publicação ao feed público,
+que já existia antes da triagem. Nenhum arquivo normal é enviado
+somente para verificar metadados.
+
+A triagem textual não verifica imagens, áudio ou a veracidade das
+tags. Pode produzir falsos positivos e pode ser burlada por clientes
+modificados. A decisão administrativa exige revisão humana.
+O fluxo de verificação de documentos, data de nascimento, idade
+e administração da atualização anterior permanece inalterado.
+
+Testes: sintaxe JavaScript; leitura local MP4 (metadados antes/depois
+dos dados de mídia), WebM e Ogg; ausência de upload na triagem de
+vídeos normais/sem tags legíveis; upload e bloqueio quando sinalizado
+(API simulada). PHP e hospedagem real não foram executados aqui.

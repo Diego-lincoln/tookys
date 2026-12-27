@@ -1,0 +1,74 @@
+TOOKYS — Atualização de segurança, cadastro e documentação
+=========================================================
+Pacote incremental, criado a partir do TOOKYS.zip fornecido em 27/12/2026.
+Não substitua outros arquivos nem a base de dados.
+
+ANTES DE PUBLICAR
+1. Faça backup dos 8 arquivos existentes incluídos neste pacote e da pasta privada
+   (SQLite, arquivos de administração e chaves). Use um ambiente de homologação.
+2. Verifique PHP 8.2, PDO SQLite, OpenSSL, Fileinfo e HTTPS. O servidor precisa
+   ter ffprobe instalado (normalmente junto do FFmpeg), com proc_open habilitado.
+   Caminhos padrão: /usr/bin/ffprobe ou /usr/local/bin/ffprobe.
+   Se necessário configure TOOKYS_FFPROBE com o caminho absoluto do executável.
+3. Ajuste upload_max_filesize >= 256M, post_max_size >= 260M e tempos de upload
+   conforme a hospedagem. O processo faz a análise temporária de cada vídeo
+   publicado por meio da interface oficial; não envia fotos ou mensagens para análise.
+   Se ffprobe não estiver disponível ou falhar, o novo vídeo não será publicado:
+   não fingimos que foi analisado.
+4. Copie apenas os arquivos de atualização para a pasta da instalação. NÃO copie
+   este guia à raiz pública. Preserve a configuração e o banco atuais. A migração
+   SQLite usa CREATE TABLE IF NOT EXISTS na próxima requisição.
+5. Teste cadastro, data de nascimento, publicação de material normal e sintético
+   com metadados suspeitos, bloqueio, revisão, aprovação/negação do documento e
+   desbloqueio. Atualize a página para instalar a nova versão do service worker.
+   Não use material ilegal como amostra.
+
+COMPORTAMENTO
+- Na interface de tookys.com (e www.tookys.com), antes de salvar/distribuir uma
+  publicação de vídeo, o arquivo completo é enviado via HTTPS para análise
+  temporária no servidor. O arquivo aprovado não é armazenado pelo módulo;
+  o fluxo normal de primeiro vídeo e P2P continua. Isso aumenta tráfego e tempo
+  de publicação. O servidor tira conclusões somente com metadados textuais,
+  nome do arquivo, título e descrição, não imagens/áudio/cenas. A triagem
+  indica suspeita; não comprova infração e pode errar em ambos os sentidos.
+- Vídeo suspeito é retido em SYNK_DATA_DIR/police (a pasta privada já usada
+  pela instalação, fora de public_html), com nome aleatório e permissão 0600.
+  Identidade, nome, e-mail, telefone, motivo, hash e data ficam no SQLite privado.
+  Não crie uma pasta police acessível diretamente pela internet. O link de
+  revisão está no admin, exige sessão administrativa e não revela o caminho.
+  Não há envio à polícia ou a terceiros. Defina procedimento e prazo de retenção
+  apropriados; não retenha material indefinidamente. O painel permite apagar a
+  cópia e os contatos duplicados após revisão, preservando o histórico da decisão.
+- O bloqueio usa o controle administrativo existente e encerra sessões. A conta
+  deve ser revisada antes de desbloquear. Aprovar vídeo (falso positivo) permite
+  reenviar o mesmo arquivo e título/descrição; não publica automaticamente.
+  Negar vídeo impede republicação pela mesma interface. O desbloqueio é
+  uma ação separada. Clientes modificados, antigos e nós independentes não são
+  controláveis integralmente por esta triagem; conteúdo já recebido por outros
+  nós não é apagado remotamente. O upload de recomendação também é verificado
+  no servidor, mesmo se o cliente for antigo.
+- Novos cadastros e edição de cadastro na instalação oficial pedem nascimento.
+  A idade é calculada no admin. Contas antigas podem preencher ao editar perfil;
+  logins existentes não exigem nova inscrição. Data nunca integra o cartão P2P.
+  A data é autodeclarada, não comprova maioridade.
+- Solicitar documentação cria estado pendente; o aviso aparece mesmo na conta
+  bloqueada, com prova criptográfica de posse da identidade. JPG/PNG até 10 MB;
+  documento criptografado AES-256-GCM na pasta privada, com chave privada
+  local. Somente admin autenticado pode abrir. Aprovar/negar são decisões
+  humanas; a foto é apagada após a decisão (verifique eventuais falhas de
+  exclusão nos logs). A negativa permite reenviar. Aprovação não desbloqueia
+  automaticamente. Para menores pode ser exigida documentação do responsável.
+  A documentação não é compartilhada com os demais nós.
+- Revise os avisos de privacidade e obtenha ciência adequada do tratamento de
+  vídeos, dados de contato, nascimento e documentos. Idade autodeclarada e foto
+  de documento não substituem processo robusto de verificação de menores.
+
+VERIFICAÇÕES LOCAIS
+- Sintaxe JavaScript: node --check (app.js, registration-guard.js, safety-client.js,
+  sw.js).
+- Esquema SQLite, inserções e gatilho de exclusão simulados em SQLite.
+- ffprobe e padrões PCRE testados com vídeos sintéticos de metadados comuns
+  e de suspeita. Não foram usados vídeos de usuários.
+- PHP CLI não disponível neste ambiente: executar php -l nos PHP alterados
+  e testar o fluxo HTTP/SQLite real em homologação ANTES de ativar a atualização.
+- Nenhum acesso ou alteração no servidor de produção nesta tarefa.

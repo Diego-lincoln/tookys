@@ -1,0 +1,59 @@
+/* Scoped presentation only; preserves the existing branded appearance. */
+.protocol-brand-row{color:inherit;text-decoration:none}
+.sidebar .logo .protocol-tag[data-tk-topic]{font-family:inherit;cursor:pointer;width:100%;appearance:none;transition:transform .15s,filter .15s;min-height:29px}
+.sidebar .logo .protocol-tag[data-tk-topic]:hover{filter:brightness(1.22);transform:translateY(-1px)}
+.sidebar .logo .protocol-tag[data-tk-topic]:focus-visible{outline:2px solid rgb(var(--tag-rgb));outline-offset:2px}
+#tkTopicDialog{width:min(520px,calc(100% - 28px));max-height:calc(100dvh - 32px);color:var(--text,#f4f6fa);background:var(--panel,#141b26);border:1px solid #35414f;border-radius:20px;padding:0;box-shadow:0 22px 80px #0008;overflow:auto}
+#tkTopicDialog::backdrop{background:#070b12bc;backdrop-filter:blur(5px)}
+.tk-topic-panel{padding:26px 25px 23px;position:relative}
+.tk-topic-head{display:flex;align-items:center;gap:14px;padding-right:32px;margin-bottom:18px}
+.tk-topic-mark{width:48px;height:48px;border-radius:15px;display:grid;place-items:center;background:rgba(var(--tk-topic-rgb),.12);color:rgb(var(--tk-topic-rgb));border:1px solid rgba(var(--tk-topic-rgb),.4);flex:0 0 48px}
+.tk-topic-mark svg{width:25px;height:25px}
+.tk-topic-head h2{font-size:20px;line-height:1.3;margin:0;overflow-wrap:anywhere}
+.tk-topic-panel p{font-size:14px;line-height:1.65;color:var(--muted,#a3abba);margin:0}
+.tk-topic-details{border-top:1px solid #2a3541;margin:18px 0 0;padding:17px 0 0;display:grid;gap:11px;list-style:none}
+.tk-topic-details li{position:relative;padding-left:17px;line-height:1.55;font-size:13px;color:var(--text,#f4f6fa)}
+.tk-topic-details li:before{content:'';position:absolute;left:0;top:.55em;width:6px;height:6px;border-radius:50%;background:rgb(var(--tk-topic-rgb))}
+.tk-topic-close{position:absolute;top:14px;right:14px;width:34px;height:34px;border-radius:10px;background:#1b2431;border:1px solid #354150;color:inherit;font-size:22px;line-height:1;cursor:pointer}
+.tk-topic-foot{margin-top:22px;display:flex;justify-content:flex-end;align-items:center;gap:10px;flex-wrap:wrap}
+.tk-topic-source{color:#b7f86b;font-size:13px;margin-right:auto;text-decoration:none}
+.tk-topic-source:hover{text-decoration:underline}
+.tk-topic-foot button{padding:9px 17px}
+#identityForm .tk-terms-notice{margin-top:14px;margin-bottom:6px}
+#identityForm .tk-terms-button{display:flex;align-items:center;width:fit-content;max-width:100%;margin:15px 0 10px;white-space:normal}
+/* TOOKYS contact-verified mark. A gray mark represents unconfirmed status. */
+.tk-verified-mark{--tk-badge:#8391a3;width:1.17em;height:1.17em;min-width:12px;min-height:12px;max-width:23px;max-height:23px;display:inline-block;margin-left:.32em;vertical-align:-.16em;position:relative;opacity:.37;flex:none;pointer-events:none;background:var(--tk-badge);clip-path:polygon(50% 0%,63% 11%,80% 10%,86% 27%,100% 38%,94% 54%,100% 70%,83% 77%,79% 94%,62% 93%,50% 100%,37% 92%,20% 94%,15% 77%,0 70%,6% 54%,0 38%,14% 27%,20% 10%,37% 11%);}
+.tk-verified-mark::after{content:'';position:absolute;width:45%;height:26%;border-left:.11em solid #fff;border-bottom:.11em solid #fff;transform:rotate(-45deg);left:27%;top:29%;box-sizing:border-box}
+.tk-verified-mark.is-verified{--tk-badge:#369af5;opacity:1}
+.tk-feed-identity{font-size:16px!important;font-weight:750;color:var(--text,#f4f6fa)!important;line-height:1.5!important;margin:5px 0 4px!important;overflow-wrap:anywhere}
+#myHandle .tk-verified-mark{font-size:11px}
+.tk-verified-button:disabled{color:#9ec0a5;opacity:.76;cursor:default}
+.tk-verified-button:disabled svg{color:#95d5a0}
+@media(max-width:430px){.tk-topic-panel{padding:22px 17px 18px}.tk-topic-head h2{font-size:18px}.tk-topic-mark{width:42px;height:42px;flex-basis:42px}}
+
+/* App download topic: keep all six brand tags in the sequential color cycle. */
+.sidebar .logo .protocol-tag[data-tk-topic="4"]{--tag-rgb:90,230,173}
+.sidebar .logo .protocol-tag[data-tk-topic="3"]{--tag-rgb:255,197,98}
+.sidebar .logo .protocol-tag[data-tk-topic="5"]{--tag-rgb:255,143,173}
+@media(prefers-reduced-motion:no-preference){
+ .sidebar .logo .protocol-tag[data-tk-topic]{animation:tk-six-topic-glow 12s linear infinite}
+ .sidebar .logo .protocol-tag[data-tk-topic="0"]{animation-delay:0s}
+ .sidebar .logo .protocol-tag[data-tk-topic="1"]{animation-delay:-10s}
+ .sidebar .logo .protocol-tag[data-tk-topic="2"]{animation-delay:-8s}
+ .sidebar .logo .protocol-tag[data-tk-topic="4"]{animation-delay:-6s}
+ .sidebar .logo .protocol-tag[data-tk-topic="3"]{animation-delay:-4s}
+ .sidebar .logo .protocol-tag[data-tk-topic="5"]{animation-delay:-2s}
+}
+@keyframes tk-six-topic-glow{
+ 0%,13%{border-color:rgba(var(--tag-rgb),.95);background:rgba(var(--tag-rgb),.13);color:rgb(var(--tag-rgb));box-shadow:0 0 10px rgba(var(--tag-rgb),.12)}
+ 16%,100%{border-color:#33404d;background:#141b26;color:var(--muted,#a3abba);box-shadow:none}
+}
+.tk-app-downloads{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:20px}
+.tk-app-download{display:flex;align-items:center;justify-content:center;gap:9px;padding:13px 10px;border-radius:11px;min-height:48px;text-decoration:none;font-size:14px;font-weight:750;line-height:1.3;text-align:center;overflow-wrap:anywhere;transition:filter .15s,transform .15s}
+.tk-app-download .ico{flex:none}
+.tk-app-download .ico svg{width:19px;height:19px}
+.tk-app-download.tk-app-android{background:#b1f86b;color:#101a11;border:1px solid #b1f86b}
+.tk-app-download.tk-app-ios{background:#1b2431;color:#f4f6fa;border:1px solid #4b5868}
+.tk-app-download:hover{filter:brightness(1.12);transform:translateY(-1px)}
+.tk-app-download:focus-visible{outline:2px solid #b1f86b;outline-offset:3px}
+@media(max-width:380px){.tk-app-downloads{grid-template-columns:1fr}}
